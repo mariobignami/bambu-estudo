@@ -1,0 +1,925 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>BambuEstudo — Pomodoro Online, Flashcards Grátis, Tabuada para Imprimir e Simulador de Nota do ENEM</title>
+<meta name="description" content="Pomodoro online grátis com tarefas e estatísticas, flashcards online com repetição espaçada, tabuada para imprimir com gabarito, simulador de nota do ENEM com média ponderada, conversor de unidades, cronômetro de prova, plano de estudos semanal e calculadora de média escolar. Sem login, direto no navegador.">
+<meta name="keywords" content="pomodoro online, técnica pomodoro, cronômetro pomodoro, flashcards online grátis, cartões de memorização, repetição espaçada, tabuada para imprimir, exercícios de tabuada com gabarito, treino de tabuada, simulador nota enem, média ponderada enem, conversor de unidades, cronômetro de prova, tempo por questão, plano de estudos semanal, cronograma de estudos, calculadora de média escolar, quanto falta para passar">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://mariobignami.github.io/bambu-estudo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BambuEstudo">
+<meta property="og:title" content="BambuEstudo — Pomodoro, Flashcards, Tabuada e Simulador ENEM Grátis">
+<meta property="og:description" content="Pomodoro online com tarefas, flashcards com repetição espaçada, tabuada para imprimir com gabarito, simulador de nota do ENEM, conversor de unidades, cronômetro de prova, plano de estudos e média escolar. Grátis, sem login.">
+<meta property="og:url" content="https://mariobignami.github.io/bambu-estudo/">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="BambuEstudo — Ferramentas de Estudo Grátis">
+<meta name="twitter:description" content="Pomodoro online, flashcards grátis, tabuada para imprimir, simulador de nota do ENEM, conversor de unidades e plano de estudos. Sem login.">
+<meta name="google-adsense-account" content="ca-pub-5726177251340565">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='1.5' y='1.5' width='45' height='45' rx='12' fill='%233b2f7a'/%3E%3Crect x='6' y='7' width='6' height='34' rx='3' fill='%238fe3ae'/%3E%3Crect x='6' y='17.5' width='6' height='2.4' fill='%233b2f7a'/%3E%3Crect x='6' y='28.5' width='6' height='2.4' fill='%233b2f7a'/%3E%3Cpath d='M28 15c-3-2-7-2.4-11-1v20c4-1.4 8-1 11 1 3-2 7-2.4 11-1V14c-4-1.4-8-1-11 1z' fill='%23fff'/%3E%3Cpath d='M28 15v20' stroke='%233b2f7a' stroke-width='2'/%3E%3Cpath d='M20 19.5c2-.5 4-.4 5.5.3M20 24c2-.5 4-.4 5.5.3M30.5 19.8c1.5-.7 3.5-.8 5.5-.3M30.5 24.3c1.5-.7 3.5-.8 5.5-.3' stroke='%237c6cf0' stroke-width='1.7' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3XKNFJ2JWL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-3XKNFJ2JWL');</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5726177251340565" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"BambuEstudo","url":"https://mariobignami.github.io/bambu-estudo/","applicationCategory":"EducationalApplication","operatingSystem":"Web","inLanguage":["pt-BR","en","es"],"offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},"description":"Ferramentas de estudo grátis no navegador: pomodoro online com tarefas e estatísticas, flashcards com repetição espaçada, tabuada para imprimir com gabarito, simulador de nota do ENEM, conversor de unidades, cronômetro de prova, plano de estudos semanal e calculadora de média escolar.","featureList":["Pomodoro online com ciclos, som, tarefas e estatísticas do dia","Flashcards com importação CSV e repetição espaçada","Tabuada para imprimir com gabarito e treino cronometrado","Simulador de nota do ENEM com média simples e ponderada","Conversor de unidades completo","Cronômetro de prova com tempo por questão","Gerador de plano de estudos semanal","Calculadora de média escolar e quanto falta para passar"]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Como funciona a técnica Pomodoro?","acceptedAnswer":{"@type":"Answer","text":"Você estuda focado por 25 minutos e descansa 5. A cada 4 ciclos de foco, faz uma pausa longa de 15 a 30 minutos. O cronômetro pomodoro do BambuEstudo controla os ciclos, avisa com som e soma suas estatísticas do dia."}},
+{"@type":"Question","name":"O que é repetição espaçada nos flashcards?","acceptedAnswer":{"@type":"Answer","text":"É revisar cada cartão em intervalos crescentes: o que você acerta volta depois de 1, 3, 7, 14 e 30 dias; o que você erra volta logo. Assim você gasta tempo no que ainda não sabe e fixa o conteúdo na memória de longo prazo."}},
+{"@type":"Question","name":"Como calcular a média do ENEM?","acceptedAnswer":{"@type":"Answer","text":"A média simples é a soma das notas das 4 áreas e da redação dividida por 5. Muitas universidades usam média ponderada, com pesos diferentes por área conforme o curso. O simulador calcula as duas e mostra quanto falta para a sua meta."}},
+{"@type":"Question","name":"Como montar um plano de estudos semanal?","acceptedAnswer":{"@type":"Answer","text":"Defina as matérias, quantas horas por dia você tem e em quais dias estuda. O gerador distribui blocos de estudo pela semana dando mais tempo às matérias de maior dificuldade, alternando os assuntos para não cansar."}},
+{"@type":"Question","name":"Quanto preciso tirar para passar de ano?","acceptedAnswer":{"@type":"Answer","text":"Some as notas que já tem com os pesos, multiplique a média de aprovação pelo total de pesos e subtraia o que já conquistou. O restante dividido pelo peso das avaliações que faltam é a nota média necessária. A calculadora faz essa conta para você."}},
+{"@type":"Question","name":"Meus flashcards e tarefas ficam salvos?","acceptedAnswer":{"@type":"Answer","text":"Sim. Flashcards, tarefas do pomodoro e estatísticas ficam salvos no seu navegador, sem login e sem enviar nada para servidor. Você também pode exportar os flashcards em CSV para guardar uma cópia."}}
+]}
+</script>
+<style>
+:root{color-scheme:light dark;--bg:#eef0fa;--surface:#fff;--surface2:#e2e5f6;--ink:#1c1a38;--muted:#57547e;--line:#d3d7ef;--accent:#5a4bd1;--accent-ink:#fff;--accent-soft:#e3e0fb;--bamboo:#12824b;--warn:#b7791f;--err:#c0392b;--ok:#12824b;--shadow:0 1px 2px rgba(30,25,90,.06),0 8px 24px rgba(30,25,90,.08);--radius:14px}
+@media(prefers-color-scheme:dark){:root{--bg:#100f22;--surface:#1a1932;--surface2:#242242;--ink:#e6e5f7;--muted:#a3a1c8;--line:#2e2c52;--accent:#9a8cff;--accent-ink:#161233;--accent-soft:#2a2760;--bamboo:#2fbf71;--warn:#e0aa4e;--err:#f1948a;--ok:#2fbf71;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));overflow-x:hidden}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.header-in{max-width:1080px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.15rem;background:none;border:0;padding:4px 0;color:var(--ink);min-height:40px}
+.brand .hl{color:var(--accent)}
+.family-badge{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:.8rem;font-weight:600;color:var(--muted);text-decoration:none;min-height:36px}
+.family-badge:hover{color:var(--accent);border-color:var(--accent)}
+.header-spacer{flex:1}
+.lang-switch{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
+.lang-switch button{border:0;background:none;padding:7px 12px;min-height:36px;font-size:.85rem;font-weight:600;color:var(--muted)}
+.lang-switch button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px;width:100%}
+.hero{padding:40px 0 6px;text-align:center}
+.hero h1{font-size:clamp(1.65rem,4.5vw,2.5rem);line-height:1.15;margin:0 0 10px;letter-spacing:-.02em}
+.hero h1 .hl{color:var(--accent)}
+.hero p{margin:0 auto;max-width:640px;color:var(--muted)}
+.search-row{max-width:560px;margin:24px auto 0}
+.search-row input{width:100%;padding:13px 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:1rem;box-shadow:var(--shadow);outline:none;min-height:48px}
+.search-row input:focus{border-color:var(--accent)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:26px 0 18px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 16px;min-height:38px;font-weight:600;font-size:.9rem;color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:14px;padding-bottom:20px}
+.card{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow);width:100%}
+.card:hover{border-color:var(--accent)}
+.card .tile{width:44px;height:44px;border-radius:11px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center}
+.card .tile svg{width:24px;height:24px}
+.card h3{margin:0;font-size:1.02rem}.card p{margin:0;color:var(--muted);font-size:.9rem}
+.seo-text{max-width:760px;margin:10px auto 0;padding-bottom:8px}
+.seo-text h2{font-size:1.25rem;margin:26px 0 8px}
+.seo-text p{color:var(--muted);margin:0 0 10px}
+.seo-text details{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:4px 16px;margin-bottom:10px}
+.seo-text summary{font-weight:600;padding:10px 0;cursor:pointer;min-height:40px}
+.seo-text details p{padding-bottom:8px}
+.tool-view{padding:22px 0 48px}
+.back-btn{background:none;border:0;color:var(--accent);font-weight:600;padding:8px 4px;min-height:40px;font-size:.95rem}
+.tool-view h2{margin:2px 0 4px;font-size:1.5rem}
+.tool-view .sub{color:var(--muted);margin:0 0 18px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin-bottom:14px}
+.panel h3{margin:0 0 12px;font-size:1rem}
+.opts{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+.opts .field{display:flex;flex-direction:column;gap:5px;flex:1 1 130px;min-width:0}
+.opts label,.field label{font-size:.85rem;font-weight:600;color:var(--muted)}
+input[type=text],input[type=number],input[type=date],input[type=time],select,textarea{border:1px solid var(--line);border-radius:9px;background:var(--bg);padding:9px 12px;min-height:44px;outline:none;width:100%;max-width:100%}
+textarea{min-height:88px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+.seg{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--bg)}
+.seg button{flex:1;border:0;background:none;padding:9px 10px;min-height:44px;font-weight:600;font-size:.9rem;color:var(--muted);white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:9px 16px;min-height:40px;font-weight:600;font-size:.9rem}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{color:var(--accent-ink);opacity:.92}
+.btn.good{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.bad{background:var(--err);border-color:var(--err);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:10px}
+.stat{background:var(--surface2);border-radius:11px;padding:12px;text-align:center;min-width:0}
+.stat b{display:block;font-size:1.4rem;line-height:1.2;color:var(--accent);overflow-wrap:anywhere}
+.stat span{font-size:.8rem;color:var(--muted);font-weight:600}
+.result-note{margin:12px 0 0;color:var(--muted);font-size:.92rem}
+.result-note b{color:var(--ink)}
+.source-note{margin:12px 0 0;color:var(--muted);font-size:.82rem;border-top:1px dashed var(--line);padding-top:10px}
+.empty-note{color:var(--muted);margin:0}
+.progress{height:12px;border-radius:999px;background:var(--surface2);overflow:hidden;margin-top:10px}
+.progress>div{height:100%;background:var(--accent);border-radius:999px;transition:width .25s ease;max-width:100%}
+.big-clock{font-family:"IBM Plex Mono",monospace;font-size:clamp(3rem,14vw,5rem);font-weight:600;text-align:center;line-height:1.1;letter-spacing:-.02em}
+.phase-label{text-align:center;font-weight:700;font-size:1.05rem;color:var(--accent)}
+.phase-label.break{color:var(--bamboo)}
+.ring-wrap{display:flex;justify-content:center;margin:6px 0}
+.ring-wrap svg{max-width:min(280px,80vw);height:auto}
+.cycle-dots{display:flex;gap:8px;justify-content:center;margin-top:8px}
+.cycle-dots span{width:14px;height:14px;border-radius:50%;border:2px solid var(--accent);display:block}
+.cycle-dots span.done{background:var(--accent)}
+.task-item{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.task-item:last-child{border-bottom:0}
+.task-item .txt{flex:1;min-width:0;overflow-wrap:anywhere}
+.task-item.done .txt{text-decoration:line-through;color:var(--muted)}
+.task-item .pomos{color:var(--muted);font-size:.85rem;white-space:nowrap}
+.icon-btn{border:1px solid var(--line);background:var(--surface);border-radius:9px;min-width:38px;min-height:38px;padding:6px 10px;font-weight:600}
+.icon-btn:hover{border-color:var(--accent);color:var(--accent)}
+.flash-stage{perspective:900px;margin:6px 0}
+.flash-card{position:relative;min-height:220px;cursor:pointer}
+.flash-face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:24px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface2);backface-visibility:hidden;transition:transform .45s ease;overflow-wrap:anywhere}
+.flash-face .side{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.flash-face .content{font-size:1.45rem;font-weight:600;line-height:1.3}
+.flash-face.back{transform:rotateY(180deg);background:var(--accent-soft)}
+.flash-card.flipped .flash-face.front{transform:rotateY(180deg)}
+.flash-card.flipped .flash-face.back{transform:rotateY(0)}
+@media(prefers-reduced-motion:reduce){.flash-face,.progress>div{transition:none}}
+.list-item{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.list-item:last-child{border-bottom:0}
+.list-item .grow{flex:1;min-width:0;overflow-wrap:anywhere}
+.list-item .meta{color:var(--muted);font-size:.8rem;white-space:nowrap}
+.sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr));gap:10px 18px;font-family:"IBM Plex Mono",monospace;font-size:1.02rem}
+.sheet .q{padding:6px 0;border-bottom:1px dashed var(--line);white-space:nowrap}
+.sheet .ans{color:var(--ok);font-weight:600}
+.drill-q{font-family:"IBM Plex Mono",monospace;font-size:clamp(2.2rem,10vw,3.4rem);font-weight:600;text-align:center;margin:10px 0}
+.drill-feedback{text-align:center;font-weight:700;min-height:1.5em}
+.drill-feedback.ok{color:var(--ok)}.drill-feedback.no{color:var(--err)}
+table.plain{width:100%;border-collapse:collapse;font-size:.92rem}
+table.plain th,table.plain td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+table.plain th{color:var(--muted);font-size:.8rem}
+table.plain tr:last-child td{border-bottom:0}
+.plan-day{margin-bottom:12px}
+.plan-day h4{margin:0 0 6px;font-size:.98rem}
+.plan-block{display:inline-block;background:var(--accent-soft);color:var(--ink);border-radius:999px;padding:5px 12px;margin:0 6px 6px 0;font-size:.87rem;font-weight:600}
+.ad-slot{max-width:1080px;margin:8px auto;padding:0 16px;min-height:0}
+.ad-slot ins{display:block}
+footer{border-top:1px solid var(--line);margin-top:36px;padding:28px 16px 40px;text-align:center;color:var(--muted)}
+footer .fam-title{font-weight:700;color:var(--ink);margin-bottom:12px}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;max-width:900px;margin:0 auto 16px}
+footer nav a{color:var(--muted);text-decoration:none;font-size:.9rem;padding:6px 2px;min-height:36px;display:inline-flex;align-items:center}
+footer nav a:hover{color:var(--accent)}
+footer nav a.current{color:var(--accent);font-weight:700}
+footer .foot-disc{max-width:680px;margin:0 auto 8px;font-size:.85rem}
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:var(--ink);color:var(--bg);border-radius:999px;padding:11px 20px;font-weight:600;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:50;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+[hidden]{display:none!important}
+@media print{header,footer,.ad-slot,.hero,.chips,.grid,.seo-text,.back-btn,.no-print,.toast{display:none!important}body{background:#fff}.panel{box-shadow:none;border:0}}
+</style>
+</head>
+<body>
+<header>
+<div class="header-in">
+<button class="brand" id="brandBtn" aria-label="BambuEstudo">
+<svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><rect x="1.5" y="1.5" width="45" height="45" rx="12" fill="#3b2f7a"/><rect x="6" y="7" width="6" height="34" rx="3" fill="#8fe3ae"/><rect x="6" y="17.5" width="6" height="2.4" fill="#3b2f7a"/><rect x="6" y="28.5" width="6" height="2.4" fill="#3b2f7a"/><path d="M28 15c-3-2-7-2.4-11-1v20c4-1.4 8-1 11 1 3-2 7-2.4 11-1V14c-4-1.4-8-1-11 1z" fill="#fff"/><path d="M28 15v20" stroke="#3b2f7a" stroke-width="2"/><path d="M20 19.5c2-.5 4-.4 5.5.3M20 24c2-.5 4-.4 5.5.3M30.5 19.8c1.5-.7 3.5-.8 5.5-.3M30.5 24.3c1.5-.7 3.5-.8 5.5-.3" stroke="#7c6cf0" stroke-width="1.7" stroke-linecap="round" fill="none"/></svg>
+<span>Bambu<span class="hl">Estudo</span></span>
+</button>
+<a class="family-badge" href="https://mariobignami.github.io/">🎋 <span id="familyBadge">Família Bambu</span></a>
+<div class="header-spacer"></div>
+<div class="lang-switch" role="group" aria-label="Idioma / Language / Idioma">
+<button data-lang="pt" aria-pressed="true">PT</button><button data-lang="en" aria-pressed="false">EN</button><button data-lang="es" aria-pressed="false">ES</button>
+</div>
+</div>
+</header>
+
+<main class="wrap">
+<section id="homeView">
+<div class="hero">
+<h1 id="heroTitle">Estude melhor, <span class="hl">grátis</span> e sem login</h1>
+<p id="heroSub">Pomodoro online, flashcards com repetição espaçada, tabuada para imprimir, simulador de nota do ENEM e mais. Tudo direto no navegador, com seus dados salvos no seu aparelho.</p>
+<div class="search-row"><input type="text" id="searchInput" placeholder="Buscar ferramenta… ex.: pomodoro, tabuada, ENEM" aria-label="Buscar ferramenta"></div>
+</div>
+<div class="chips" id="catChips"></div>
+<div class="grid" id="toolGrid"></div>
+<p class="empty-note" id="noResults" hidden></p>
+
+<div class="seo-text" id="seoText">
+<h2>Pomodoro online, flashcards e tabuada para imprimir</h2>
+<p>O BambuEstudo reúne as ferramentas de estudo mais buscadas em um só lugar, grátis e sem cadastro. O cronômetro pomodoro controla ciclos de foco e pausa com som, lista de tarefas e estatísticas do dia. Os flashcards online usam repetição espaçada para você memorizar de verdade, com importação e exportação em CSV. O gerador de tabuada cria folhas de exercícios para imprimir com gabarito e ainda tem treino cronometrado para ganhar velocidade.</p>
+<h2>Simulador de nota do ENEM e plano de estudos</h2>
+<p>Quer saber sua média do ENEM? O simulador calcula a média simples e a média ponderada por área com os pesos do seu curso, e mostra quanto falta para a sua meta. Para organizar a rotina, o gerador de plano de estudos semanal distribui suas matérias pelos dias e horários disponíveis, dando mais tempo ao que você tem mais dificuldade. Complete com o cronômetro de prova, que controla o tempo por questão, o conversor de unidades e a calculadora de média escolar.</p>
+<h2>Perguntas frequentes</h2>
+<div id="faqList">
+<details><summary>Como funciona a técnica Pomodoro?</summary><p>Você estuda focado por 25 minutos e descansa 5. A cada 4 ciclos de foco, faz uma pausa longa de 15 a 30 minutos. O cronômetro pomodoro do BambuEstudo controla os ciclos, avisa com som e soma suas estatísticas do dia.</p></details>
+<details><summary>O que é repetição espaçada nos flashcards?</summary><p>É revisar cada cartão em intervalos crescentes: o que você acerta volta depois de 1, 3, 7, 14 e 30 dias; o que você erra volta logo. Assim você gasta tempo no que ainda não sabe e fixa o conteúdo na memória de longo prazo.</p></details>
+<details><summary>Como calcular a média do ENEM?</summary><p>A média simples é a soma das notas das 4 áreas e da redação dividida por 5. Muitas universidades usam média ponderada, com pesos diferentes por área conforme o curso. O simulador calcula as duas e mostra quanto falta para a sua meta.</p></details>
+<details><summary>Como montar um plano de estudos semanal?</summary><p>Defina as matérias, quantas horas por dia você tem e em quais dias estuda. O gerador distribui blocos de estudo pela semana dando mais tempo às matérias de maior dificuldade, alternando os assuntos para não cansar.</p></details>
+<details><summary>Quanto preciso tirar para passar de ano?</summary><p>Some as notas que já tem com os pesos, multiplique a média de aprovação pelo total de pesos e subtraia o que já conquistou. O restante dividido pelo peso das avaliações que faltam é a nota média necessária. A calculadora faz essa conta para você.</p></details>
+<details><summary>Meus flashcards e tarefas ficam salvos?</summary><p>Sim. Flashcards, tarefas do pomodoro e estatísticas ficam salvos no seu navegador, sem login e sem enviar nada para servidor. Você também pode exportar os flashcards em CSV para guardar uma cópia.</p></details>
+</div>
+</div>
+</section>
+
+<section id="toolView" class="tool-view" hidden>
+<button class="back-btn" id="backBtn">← Todas as ferramentas</button>
+<h2 id="toolTitle"></h2>
+<p class="sub" id="toolSub"></p>
+<div id="toolBody"></div>
+</section>
+</main>
+
+<div class="ad-slot" id="adSlot"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5726177251340565" data-ad-format="auto" data-full-width-responsive="true"></ins>
+<script>(adsbygoogle=window.adsbygoogle||[]).push({});</script></div>
+
+<footer>
+<div class="fam-title">🎋 <span id="footerFam">Família Bambu</span></div>
+<nav id="familyNav" aria-label="Família Bambu">
+<a href="https://mariobignami.github.io/">Portal</a>
+<a href="https://mariobignami.github.io/bambupdf/">BambuPDF</a>
+<a href="https://mariobignami.github.io/bambu-video/">BambuVídeo</a>
+<a href="https://mariobignami.github.io/bambu-audio/">BambuÁudio</a>
+<a href="https://mariobignami.github.io/bambu-foto/">BambuFoto</a>
+<a href="https://mariobignami.github.io/bambu-qr/">BambuQR</a>
+<a href="https://mariobignami.github.io/bambu-curriculo/">BambuCurrículo</a>
+<a href="https://mariobignami.github.io/bambu-calc/">BambuCalc</a>
+<a href="https://mariobignami.github.io/bambu-dev/">BambuDev</a>
+<a href="https://mariobignami.github.io/bambu-negocio/">BambuNegócio</a>
+<a href="https://mariobignami.github.io/bambu-texto/">BambuTexto</a>
+<a href="https://mariobignami.github.io/bambu-moeda/">BambuMoeda</a>
+<a href="https://mariobignami.github.io/bambu-festa/">BambuFesta</a>
+<a href="https://mariobignami.github.io/bambu-saude/">BambuSaúde</a>
+<a href="https://mariobignami.github.io/bambu-meme/">BambuMeme</a>
+<a href="https://mariobignami.github.io/bambu-estudo/" class="current" aria-current="page">BambuEstudo</a>
+<a href="https://mariobignami.github.io/bambu-casa/">BambuCasa</a>
+<a href="https://mariobignami.github.io/bambu-receita/">BambuReceita</a>
+<a href="https://mariobignami.github.io/fipefacil/">FipeFácil</a>
+</nav>
+<div class="foot-disc" id="footerDisc">Ferramentas de estudo gratuitas. As notas do ENEM usam a TRI, então o simulador é uma estimativa a partir das notas que você informa.</div>
+<div id="footerText">BambuEstudo · ferramentas de estudo grátis, direto no navegador.</div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+<script>
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s);};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
+function L(pt,en,es){return {pt:pt,en:en,es:es};}
+var LANG="pt";
+try{var q=new URLSearchParams(location.search).get("lang");var savedLang=localStorage.getItem("bambuestudo-lang");
+if(q&&["pt","en","es"].indexOf(q)>=0)LANG=q;
+else if(savedLang&&["pt","en","es"].indexOf(savedLang)>=0)LANG=savedLang;
+else{var nl=(navigator.language||"en").toLowerCase();LANG=nl.indexOf("pt")===0?"pt":(nl.indexOf("es")===0?"es":"en");}}catch(e){}
+function t(o){return o[LANG]||o.en;}
+function locale(){return LANG==="pt"?"pt-BR":(LANG==="es"?"es-ES":"en-US");}
+function fmt(n,dec){if(n==null||!isFinite(n))return "—";return n.toLocaleString(locale(),{minimumFractionDigits:dec||0,maximumFractionDigits:dec||0});}
+function parseNum(v){if(v==null)return NaN;var s=String(v).trim().replace(/\s/g,"");if(s.indexOf(",")>=0&&s.indexOf(".")>=0)s=s.replace(/\./g,"").replace(",",".");else s=s.replace(",",".");var n=parseFloat(s);return isFinite(n)?n:NaN;}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function store(key,val){try{if(val===undefined){var v=localStorage.getItem("bambuestudo-"+key);return v?JSON.parse(v):null;}localStorage.setItem("bambuestudo-"+key,JSON.stringify(val));}catch(e){return null;}}
+var toastTimer=null;
+function toast(msg){var el=$("#toast");el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove("show");},2400);}
+function download(name,text){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:"text/plain;charset=utf-8"}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);}
+function copyText(text){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){toast(t(L("Copiado!","Copied!","¡Copiado!")));},function(){toast(text);});}else toast(text);}
+function mmss(sec){sec=Math.max(0,Math.round(sec));var m=Math.floor(sec/60),s=sec%60;return (m<10?"0":"")+m+":"+(s<10?"0":"")+s;}
+function hhmmss(sec){sec=Math.max(0,Math.round(sec));var h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;return h>0?h+":"+(m<10?"0":"")+m+":"+(s<10?"0":"")+s:mmss(sec);}
+var audioCtx=null;
+function beep(times){try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume();
+for(var i=0;i<(times||3);i++){(function(i){var o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type="sine";o.frequency.value=880;g.gain.setValueAtTime(.0001,audioCtx.currentTime+i*.35);g.gain.exponentialRampToValueAtTime(.25,audioCtx.currentTime+i*.35+.03);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+i*.35+.3);o.connect(g);g.connect(audioCtx.destination);o.start(audioCtx.currentTime+i*.35);o.stop(audioCtx.currentTime+i*.35+.32);})(i);}}catch(e){}}
+
+/*PURE*/
+function weightedAvg(items){var sw=0,sv=0;items.forEach(function(i){if(isFinite(i.v)&&isFinite(i.w)&&i.w>0){sv+=i.v*i.w;sw+=i.w;}});return sw?sv/sw:NaN;}
+function neededScore(done,target,remainingWeight){var sw=0,sv=0;done.forEach(function(i){if(isFinite(i.v)&&isFinite(i.w)&&i.w>0){sv+=i.v*i.w;sw+=i.w;}});
+if(!(remainingWeight>0))return NaN;return (target*(sw+remainingWeight)-sv)/remainingWeight;}
+var SRS_INTERVALS=[0,1,3,7,14,30,60];
+function srsNext(level,known,now){var lv=known?Math.min(level+1,SRS_INTERVALS.length-1):0;return {level:lv,due:now+SRS_INTERVALS[lv]*86400000};}
+function parseCardsCSV(text){var out=[];String(text).split(/\r?\n/).forEach(function(line){line=line.trim();if(!line)return;
+var sep=line.indexOf("\t")>=0?"\t":(line.indexOf(";")>=0?";":",");var i=line.indexOf(sep);if(i<0)return;
+var front=line.slice(0,i).trim().replace(/^"|"$/g,""),back=line.slice(i+1).trim().replace(/^"|"$/g,"");
+if(front&&back&&!(/^(frente|front|pergunta|question)$/i.test(front)&&/^(verso|back|resposta|answer)$/i.test(back)))out.push({front:front,back:back});});return out;}
+function makeQuestion(tables,ops,rnd){var op=ops[Math.floor(rnd()*ops.length)];var a,b,ans;
+if(op==="x"){a=tables[Math.floor(rnd()*tables.length)];b=2+Math.floor(rnd()*9);ans=a*b;}
+else if(op==="/"){b=tables[Math.floor(rnd()*tables.length)];ans=2+Math.floor(rnd()*9);a=b*ans;}
+else if(op==="+"){a=2+Math.floor(rnd()*98);b=2+Math.floor(rnd()*98);ans=a+b;}
+else{a=5+Math.floor(rnd()*95);b=2+Math.floor(rnd()*(a-2));ans=a-b;}
+var sym={x:"×","/":"÷","+":"+","-":"−"}[op];return {a:a,b:b,op:op,sym:sym,ans:ans,text:a+" "+sym+" "+b};}
+var UNITS={
+length:{label:L("Comprimento","Length","Longitud"),base:"m",units:{mm:[.001,L("milímetro (mm)","millimeter (mm)","milímetro (mm)")],cm:[.01,L("centímetro (cm)","centimeter (cm)","centímetro (cm)")],m:[1,L("metro (m)","meter (m)","metro (m)")],km:[1000,L("quilômetro (km)","kilometer (km)","kilómetro (km)")],in:[.0254,L("polegada (in)","inch (in)","pulgada (in)")],ft:[.3048,L("pé (ft)","foot (ft)","pie (ft)")],yd:[.9144,L("jarda (yd)","yard (yd)","yarda (yd)")],mi:[1609.344,L("milha (mi)","mile (mi)","milla (mi)")],nmi:[1852,L("milha náutica","nautical mile","milla náutica")]}},
+mass:{label:L("Massa","Mass","Masa"),base:"kg",units:{mg:[.000001,L("miligrama (mg)","milligram (mg)","miligramo (mg)")],g:[.001,L("grama (g)","gram (g)","gramo (g)")],kg:[1,L("quilograma (kg)","kilogram (kg)","kilogramo (kg)")],t:[1000,L("tonelada (t)","tonne (t)","tonelada (t)")],oz:[.0283495,L("onça (oz)","ounce (oz)","onza (oz)")],lb:[.453592,L("libra (lb)","pound (lb)","libra (lb)")]}},
+volume:{label:L("Volume","Volume","Volumen"),base:"l",units:{ml:[.001,L("mililitro (ml)","milliliter (ml)","mililitro (ml)")],l:[1,L("litro (l)","liter (l)","litro (l)")],m3:[1000,L("metro cúbico (m³)","cubic meter (m³)","metro cúbico (m³)")],cup:[.24,L("xícara (240 ml)","cup (240 ml)","taza (240 ml)")],tbsp:[.015,L("colher de sopa","tablespoon","cucharada")],tsp:[.005,L("colher de chá","teaspoon","cucharadita")],gal:[3.78541,L("galão americano","US gallon","galón americano")]}},
+area:{label:L("Área","Area","Área"),base:"m2",units:{cm2:[.0001,L("centímetro² (cm²)","square centimeter (cm²)","centímetro² (cm²)")],m2:[1,L("metro² (m²)","square meter (m²)","metro² (m²)")],ha:[10000,L("hectare (ha)","hectare (ha)","hectárea (ha)")],km2:[1000000,L("quilômetro² (km²)","square kilometer (km²)","kilómetro² (km²)")],acre:[4046.86,L("acre","acre","acre")],ft2:[.092903,L("pé² (ft²)","square foot (ft²)","pie² (ft²)")]}},
+temp:{label:L("Temperatura","Temperature","Temperatura"),base:"c",units:{c:[1,L("Celsius (°C)","Celsius (°C)","Celsius (°C)")],f:[1,L("Fahrenheit (°F)","Fahrenheit (°F)","Fahrenheit (°F)")],k:[1,L("Kelvin (K)","Kelvin (K)","Kelvin (K)")]}},
+time:{label:L("Tempo","Time","Tiempo"),base:"s",units:{s:[1,L("segundo (s)","second (s)","segundo (s)")],min:[60,L("minuto (min)","minute (min)","minuto (min)")],h:[3600,L("hora (h)","hour (h)","hora (h)")],d:[86400,L("dia","day","día")],wk:[604800,L("semana","week","semana")],mo:[2629800,L("mês (média)","month (average)","mes (promedio)")],yr:[31557600,L("ano","year","año")]}},
+speed:{label:L("Velocidade","Speed","Velocidad"),base:"kmh",units:{kmh:[1,L("km/h","km/h","km/h")],ms:[3.6,L("m/s","m/s","m/s")],mph:[1.609344,L("milha/h (mph)","miles/hour (mph)","milla/h (mph)")],kn:[1.852,L("nó (kn)","knot (kn)","nudo (kn)")]}},
+data:{label:L("Dados","Data","Datos"),base:"mb",units:{b:[1/1048576,L("byte (B)","byte (B)","byte (B)")],kb:[1/1024,L("kilobyte (KB)","kilobyte (KB)","kilobyte (KB)")],mb:[1,L("megabyte (MB)","megabyte (MB)","megabyte (MB)")],gb:[1024,L("gigabyte (GB)","gigabyte (GB)","gigabyte (GB)")],tb:[1048576,L("terabyte (TB)","terabyte (TB)","terabyte (TB)")],mbit:[.125,L("megabit (Mbit)","megabit (Mbit)","megabit (Mbit)")]}}
+};
+function convertUnit(cat,from,to,val){if(cat==="temp"){var c=from==="c"?val:(from==="f"?(val-32)*5/9:val-273.15);return to==="c"?c:(to==="f"?c*9/5+32:c+273.15);}
+var u=UNITS[cat].units;return val*u[from][0]/u[to][0];}
+function planStudy(subjects,days,hoursPerDay,blockMin){var blocksPerDay=Math.max(1,Math.round(hoursPerDay*60/blockMin));
+var totalBlocks=blocksPerDay*days.length;var tw=subjects.reduce(function(s,x){return s+x.weight;},0);
+var counts=subjects.map(function(x){return Math.max(1,Math.round(totalBlocks*x.weight/tw));});
+var queue=[];var maxC=Math.max.apply(null,counts);
+for(var round=0;round<maxC;round++)subjects.forEach(function(x,i){if(round<counts[i])queue.push(x.name);});
+var plan=days.map(function(d){return {day:d,blocks:[]};});
+queue.slice(0,totalBlocks).forEach(function(name,i){plan[i%days.length].blocks.push(name);});
+return plan;}
+/*ENDPURE*/
+
+var ICONS={
+pomodoro:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2.5h6M12 2.5V5"/></svg>',
+flashcards:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="14" height="15" rx="2"/><path d="M7 6V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-2"/></svg>',
+tabuada:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 5l5 5M10 5l-5 5M15 5h5M17.5 2.5v5M5 15h5M5 19h5M15 14l5 5M20 14l-5 5"/></svg>',
+enem:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>',
+unidades:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13M13 3l4 4-4 4M20 17H7M11 13l-4 4 4 4"/></svg>',
+prova:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+plano:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h4M7 17.5h7"/></svg>',
+media:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.7 6.6 19.6l1.1-6L3.2 9.4l6.1-.8z"/></svg>'};
+
+var CATS={foco:L("Foco e memória","Focus & memory","Enfoque y memoria"),provas:L("Provas e notas","Exams & grades","Exámenes y notas"),contas:L("Contas e conversões","Math & conversions","Cuentas y conversiones")};
+var TOOLS=[
+{id:"pomodoro",cat:"foco",name:L("Pomodoro online","Online Pomodoro timer","Pomodoro en línea"),desc:L("Ciclos de foco e pausa com som, tarefas e estatísticas do dia.","Focus and break cycles with sound, tasks and daily stats.","Ciclos de enfoque y pausa con sonido, tareas y estadísticas del día."),kw:"pomodoro cronometro foco timer temporizador estudo"},
+{id:"flashcards",cat:"foco",name:L("Flashcards grátis","Free flashcards","Flashcards gratis"),desc:L("Crie cartões, importe CSV e memorize com repetição espaçada.","Create cards, import CSV and memorize with spaced repetition.","Crea tarjetas, importa CSV y memoriza con repetición espaciada."),kw:"flashcards cartoes memorizacao repeticao espacada anki"},
+{id:"tabuada",cat:"contas",name:L("Tabuada para imprimir","Printable times tables","Tablas de multiplicar para imprimir"),desc:L("Folha de exercícios com gabarito e treino cronometrado.","Exercise sheet with answer key and timed drill.","Hoja de ejercicios con respuestas y práctica cronometrada."),kw:"tabuada multiplicacao exercicios gabarito imprimir matematica"},
+{id:"enem",cat:"provas",name:L("Simulador de nota do ENEM","ENEM score simulator","Simulador de nota ENEM"),desc:L("Média simples e ponderada por área, com meta e quanto falta.","Simple and weighted average by area, with goal tracking.","Media simple y ponderada por área, con meta y cuánto falta."),kw:"enem nota media ponderada sisu simulador"},
+{id:"unidades",cat:"contas",name:L("Conversor de unidades","Unit converter","Conversor de unidades"),desc:L("Comprimento, massa, volume, área, temperatura, tempo e mais.","Length, mass, volume, area, temperature, time and more.","Longitud, masa, volumen, área, temperatura, tiempo y más."),kw:"conversor unidades metros km milhas celsius fahrenheit kg libras"},
+{id:"prova",cat:"provas",name:L("Cronômetro de prova","Exam timer","Cronómetro de examen"),desc:L("Tempo total, tempo por questão e ritmo: adiantado ou atrasado.","Total time, time per question and pace: ahead or behind.","Tiempo total, tiempo por pregunta y ritmo: adelantado o atrasado."),kw:"cronometro prova tempo por questao concurso vestibular"},
+{id:"plano",cat:"foco",name:L("Plano de estudos semanal","Weekly study plan","Plan de estudio semanal"),desc:L("Distribua as matérias pela semana conforme sua dificuldade.","Spread subjects across the week by difficulty.","Distribuye las materias en la semana según la dificultad."),kw:"plano estudos cronograma semanal materias rotina"},
+{id:"media",cat:"provas",name:L("Média escolar","Grade average","Promedio escolar"),desc:L("Média com pesos e quanto falta para passar de ano.","Weighted average and what you need to pass.","Promedio con pesos y cuánto falta para aprobar."),kw:"media escolar nota passar recuperacao boletim"}
+];
+var currentTool=null,currentCat="all",timers=[];
+function clearTimers(){timers.forEach(function(x){clearInterval(x);});timers=[];}
+function every(ms,fn){var id=setInterval(fn,ms);timers.push(id);return id;}
+
+var UI={
+family:L("Família Bambu","Bambu Family","Familia Bambu"),
+heroTitle:L('Estude melhor, <span class="hl">grátis</span> e sem login','Study better, <span class="hl">free</span> and no sign-up','Estudia mejor, <span class="hl">gratis</span> y sin registro'),
+heroSub:L("Pomodoro online, flashcards com repetição espaçada, tabuada para imprimir, simulador de nota do ENEM e mais. Tudo direto no navegador, com seus dados salvos no seu aparelho.","Online Pomodoro, flashcards with spaced repetition, printable times tables, ENEM score simulator and more. All in your browser, with your data saved on your device.","Pomodoro en línea, flashcards con repetición espaciada, tablas para imprimir, simulador ENEM y más. Todo en tu navegador, con tus datos guardados en tu dispositivo."),
+searchPh:L("Buscar ferramenta… ex.: pomodoro, tabuada, ENEM","Search tools… e.g. pomodoro, times tables, units","Buscar herramienta… ej.: pomodoro, tablas, unidades"),
+all:L("Todas","All","Todas"),
+noResults:L("Nenhuma ferramenta encontrada. Tente outro termo.","No tools found. Try another term.","Ninguna herramienta encontrada. Prueba otro término."),
+back:L("← Todas as ferramentas","← All tools","← Todas las herramientas"),
+footerDisc:L("Ferramentas de estudo gratuitas. As notas do ENEM usam a TRI, então o simulador é uma estimativa a partir das notas que você informa.","Free study tools. ENEM scores use IRT (TRI), so the simulator is an estimate based on the scores you enter.","Herramientas de estudio gratuitas. Las notas del ENEM usan TRI, así que el simulador es una estimación según las notas que ingresas."),
+footerText:L("BambuEstudo · ferramentas de estudo grátis, direto no navegador.","BambuEstudo · free study tools, right in your browser.","BambuEstudo · herramientas de estudio gratis, en tu navegador."),
+seoTitle1:L("Pomodoro online, flashcards e tabuada para imprimir","Online Pomodoro, flashcards and printable times tables","Pomodoro en línea, flashcards y tablas para imprimir"),
+seoP1:L("O BambuEstudo reúne as ferramentas de estudo mais buscadas em um só lugar, grátis e sem cadastro. O cronômetro pomodoro controla ciclos de foco e pausa com som, lista de tarefas e estatísticas do dia. Os flashcards online usam repetição espaçada para você memorizar de verdade, com importação e exportação em CSV. O gerador de tabuada cria folhas de exercícios para imprimir com gabarito e ainda tem treino cronometrado para ganhar velocidade.","BambuEstudo brings the most searched study tools together in one place, free and with no sign-up. The Pomodoro timer runs focus and break cycles with sound, a task list and daily stats. The online flashcards use spaced repetition so you truly memorize, with CSV import and export. The times-table generator creates printable exercise sheets with an answer key, plus a timed drill to build speed.","BambuEstudo reúne las herramientas de estudio más buscadas en un solo lugar, gratis y sin registro. El cronómetro pomodoro controla ciclos de enfoque y pausa con sonido, lista de tareas y estadísticas del día. Los flashcards en línea usan repetición espaciada para memorizar de verdad, con importación y exportación CSV. El generador de tablas crea hojas de ejercicios para imprimir con respuestas y práctica cronometrada."),
+seoTitle2:L("Simulador de nota do ENEM e plano de estudos","ENEM score simulator and study plan","Simulador de nota ENEM y plan de estudio"),
+seoP2:L("Quer saber sua média do ENEM? O simulador calcula a média simples e a média ponderada por área com os pesos do seu curso, e mostra quanto falta para a sua meta. Para organizar a rotina, o gerador de plano de estudos semanal distribui suas matérias pelos dias e horários disponíveis, dando mais tempo ao que você tem mais dificuldade. Complete com o cronômetro de prova, que controla o tempo por questão, o conversor de unidades e a calculadora de média escolar.","Want your ENEM average? The simulator computes the simple average and the weighted average by area using your course weights, and shows how far you are from your goal. To organize your routine, the weekly study plan generator spreads your subjects across your available days and hours, giving more time to what you find hardest. Round it out with the exam timer for time per question, the unit converter and the grade average calculator.","¿Quieres tu media del ENEM? El simulador calcula la media simple y la ponderada por área con los pesos de tu carrera, y muestra cuánto falta para tu meta. Para organizar la rutina, el generador de plan de estudio semanal distribuye tus materias en los días y horas disponibles, dando más tiempo a lo más difícil. Completa con el cronómetro de examen, el conversor de unidades y la calculadora de promedio escolar."),
+faqTitle:L("Perguntas frequentes","Frequently asked questions","Preguntas frecuentes")
+};
+var FAQ=[
+[L("Como funciona a técnica Pomodoro?","How does the Pomodoro technique work?","¿Cómo funciona la técnica Pomodoro?"),L("Você estuda focado por 25 minutos e descansa 5. A cada 4 ciclos de foco, faz uma pausa longa de 15 a 30 minutos. O cronômetro pomodoro do BambuEstudo controla os ciclos, avisa com som e soma suas estatísticas do dia.","You study focused for 25 minutes and rest for 5. Every 4 focus cycles, take a long break of 15 to 30 minutes. The BambuEstudo Pomodoro timer runs the cycles, beeps when time is up and adds up your daily stats.","Estudias enfocado 25 minutos y descansas 5. Cada 4 ciclos de enfoque, haz una pausa larga de 15 a 30 minutos. El cronómetro pomodoro de BambuEstudo controla los ciclos, avisa con sonido y suma tus estadísticas del día.")],
+[L("O que é repetição espaçada nos flashcards?","What is spaced repetition in flashcards?","¿Qué es la repetición espaciada en los flashcards?"),L("É revisar cada cartão em intervalos crescentes: o que você acerta volta depois de 1, 3, 7, 14 e 30 dias; o que você erra volta logo. Assim você gasta tempo no que ainda não sabe e fixa o conteúdo na memória de longo prazo.","It means reviewing each card at growing intervals: what you get right returns after 1, 3, 7, 14 and 30 days; what you miss returns soon. That way you spend time on what you don't know yet and lock content into long-term memory.","Es repasar cada tarjeta en intervalos crecientes: lo que aciertas vuelve a los 1, 3, 7, 14 y 30 días; lo que fallas vuelve pronto. Así dedicas tiempo a lo que aún no sabes y fijas el contenido en la memoria a largo plazo.")],
+[L("Como calcular a média do ENEM?","How do I calculate my ENEM average?","¿Cómo calcular la media del ENEM?"),L("A média simples é a soma das notas das 4 áreas e da redação dividida por 5. Muitas universidades usam média ponderada, com pesos diferentes por área conforme o curso. O simulador calcula as duas e mostra quanto falta para a sua meta.","The simple average is the sum of the 4 area scores plus the essay, divided by 5. Many universities use a weighted average, with different weights per area depending on the course. The simulator computes both and shows how far you are from your goal.","La media simple es la suma de las notas de las 4 áreas y la redacción dividida por 5. Muchas universidades usan media ponderada, con pesos distintos por área según la carrera. El simulador calcula ambas y muestra cuánto falta para tu meta.")],
+[L("Como montar um plano de estudos semanal?","How do I build a weekly study plan?","¿Cómo armar un plan de estudio semanal?"),L("Defina as matérias, quantas horas por dia você tem e em quais dias estuda. O gerador distribui blocos de estudo pela semana dando mais tempo às matérias de maior dificuldade, alternando os assuntos para não cansar.","List your subjects, how many hours a day you have and which days you study. The generator spreads study blocks across the week, giving more time to harder subjects and alternating topics so you don't burn out.","Define las materias, cuántas horas por día tienes y en qué días estudias. El generador distribuye bloques de estudio en la semana dando más tiempo a las materias más difíciles, alternando temas para no cansarte.")],
+[L("Quanto preciso tirar para passar de ano?","What grade do I need to pass?","¿Cuánto necesito sacar para aprobar?"),L("Some as notas que já tem com os pesos, multiplique a média de aprovação pelo total de pesos e subtraia o que já conquistou. O restante dividido pelo peso das avaliações que faltam é a nota média necessária. A calculadora faz essa conta para você.","Add up the grades you have with their weights, multiply the passing average by the total weight and subtract what you already earned. The remainder divided by the weight of the remaining assessments is the average you need. The calculator does this math for you.","Suma las notas que ya tienes con sus pesos, multiplica el promedio de aprobación por el total de pesos y resta lo ya logrado. El resto dividido por el peso de las evaluaciones que faltan es la nota media necesaria. La calculadora hace esa cuenta por ti.")],
+[L("Meus flashcards e tarefas ficam salvos?","Are my flashcards and tasks saved?","¿Mis flashcards y tareas quedan guardadas?"),L("Sim. Flashcards, tarefas do pomodoro e estatísticas ficam salvos no seu navegador, sem login e sem enviar nada para servidor. Você também pode exportar os flashcards em CSV para guardar uma cópia.","Yes. Flashcards, Pomodoro tasks and stats are saved in your browser, with no sign-up and nothing sent to a server. You can also export your flashcards as CSV to keep a copy.","Sí. Flashcards, tareas del pomodoro y estadísticas quedan guardadas en tu navegador, sin registro y sin enviar nada a un servidor. También puedes exportar los flashcards en CSV para guardar una copia.")]
+];
+
+function renderHome(){
+var q=($("#searchInput").value||"").toLowerCase().trim();
+var list=TOOLS.filter(function(tool){
+if(currentCat!=="all"&&tool.cat!==currentCat)return false;
+if(!q)return true;
+var hay=(t(tool.name)+" "+t(tool.desc)+" "+tool.kw+" "+tool.name.pt+" "+tool.name.en+" "+tool.name.es).toLowerCase();
+return q.split(/\s+/).every(function(w){return hay.indexOf(w)>=0;});});
+$("#toolGrid").innerHTML=list.map(function(tool){
+return '<button class="card" data-tool="'+tool.id+'"><span class="tile">'+ICONS[tool.id]+'</span><h3>'+esc(t(tool.name))+'</h3><p>'+esc(t(tool.desc))+'</p></button>';}).join("");
+$$("#toolGrid .card").forEach(function(c){c.addEventListener("click",function(){openTool(c.getAttribute("data-tool"));});});
+$("#noResults").hidden=list.length>0;$("#noResults").textContent=t(UI.noResults);
+}
+function renderChips(){
+var cats=[["all",UI.all]].concat(Object.keys(CATS).map(function(k){return [k,CATS[k]];}));
+$("#catChips").innerHTML=cats.map(function(c){return '<button class="chip" data-cat="'+c[0]+'" aria-pressed="'+(currentCat===c[0])+'">'+esc(t(c[1]))+'</button>';}).join("");
+$$("#catChips .chip").forEach(function(c){c.addEventListener("click",function(){currentCat=c.getAttribute("data-cat");renderChips();renderHome();});});
+}
+function applyLang(){
+document.documentElement.lang=LANG==="pt"?"pt-BR":LANG;
+$$(".lang-switch button").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-lang")===LANG?"true":"false");});
+$("#familyBadge").textContent=t(UI.family);$("#footerFam").textContent=t(UI.family);
+$("#heroTitle").innerHTML=t(UI.heroTitle);$("#heroSub").textContent=t(UI.heroSub);
+$("#searchInput").placeholder=t(UI.searchPh);$("#backBtn").textContent=t(UI.back);
+$("#footerDisc").textContent=t(UI.footerDisc);$("#footerText").textContent=t(UI.footerText);
+$("#seoText").innerHTML="<h2>"+esc(t(UI.seoTitle1))+"</h2><p>"+esc(t(UI.seoP1))+"</p><h2>"+esc(t(UI.seoTitle2))+"</h2><p>"+esc(t(UI.seoP2))+"</p><h2>"+esc(t(UI.faqTitle))+"</h2>"+
+FAQ.map(function(f){return "<details><summary>"+esc(t(f[0]))+"</summary><p>"+esc(t(f[1]))+"</p></details>";}).join("");
+renderChips();renderHome();
+if(currentTool)openTool(currentTool,true);
+}
+function openTool(id,keep){
+clearTimers();currentTool=id;
+var tool=TOOLS.filter(function(x){return x.id===id;})[0];if(!tool)return;
+$("#homeView").hidden=true;$("#toolView").hidden=false;
+$("#toolTitle").textContent=t(tool.name);$("#toolSub").textContent=t(tool.desc);
+RENDER[id]($("#toolBody"));
+if(!keep)window.scrollTo(0,0);
+}
+function goHome(){clearTimers();currentTool=null;$("#toolView").hidden=true;$("#homeView").hidden=false;window.scrollTo(0,0);}
+$("#backBtn").addEventListener("click",goHome);
+$("#brandBtn").addEventListener("click",goHome);
+$("#searchInput").addEventListener("input",renderHome);
+$$(".lang-switch button").forEach(function(b){b.addEventListener("click",function(){LANG=b.getAttribute("data-lang");try{localStorage.setItem("bambuestudo-lang",LANG);}catch(e){}applyLang();});});
+setTimeout(function(){var ins=$("#adSlot ins");if(ins&&(!ins.getAttribute("data-ad-status")||ins.getAttribute("data-ad-status")==="unfilled")&&ins.offsetHeight<10)$("#adSlot").style.display="none";},3500);
+</script>
+<script>
+"use strict";
+var RENDER={};
+
+/* ---------- 1. Pomodoro ---------- */
+RENDER.pomodoro=function(el){
+var cfg=store("pomodoro-cfg")||{focus:25,short:5,long:15,cycles:4,sound:true};
+var tasks=store("pomodoro-tasks")||[];
+var todayKey=new Date().toISOString().slice(0,10);
+var stats=store("pomodoro-stats")||{};
+if(!stats[todayKey])stats[todayKey]={pomos:0,focusMin:0};
+var phase="focus",cycle=1,remaining=cfg.focus*60,total=cfg.focus*60,running=false,endAt=0;
+el.innerHTML=
+'<div class="panel"><div class="phase-label" id="pmPhase"></div>'+
+'<div class="ring-wrap"><svg viewBox="0 0 200 200" role="img" aria-label="Pomodoro"><circle cx="100" cy="100" r="88" fill="none" stroke="var(--surface2)" stroke-width="12"/><circle id="pmRing" cx="100" cy="100" r="88" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="round" stroke-dasharray="553" stroke-dashoffset="0" transform="rotate(-90 100 100)"/><text id="pmClock" x="100" y="112" text-anchor="middle" font-size="42" font-weight="600" fill="var(--ink)" font-family="IBM Plex Mono,monospace">25:00</text></svg></div>'+
+'<div class="cycle-dots" id="pmDots"></div>'+
+'<div class="btn-row" style="justify-content:center"><button class="btn primary" id="pmToggle"></button><button class="btn" id="pmSkip"></button><button class="btn" id="pmReset"></button></div></div>'+
+'<div class="panel"><h3>'+esc(t(L("Configuração (minutos)","Settings (minutes)","Configuración (minutos)")))+'</h3><div class="opts">'+
+'<div class="field"><label>'+esc(t(L("Foco","Focus","Enfoque")))+'</label><input type="number" id="pmFocus" min="1" max="180" value="'+cfg.focus+'"></div>'+
+'<div class="field"><label>'+esc(t(L("Pausa curta","Short break","Pausa corta")))+'</label><input type="number" id="pmShort" min="1" max="60" value="'+cfg.short+'"></div>'+
+'<div class="field"><label>'+esc(t(L("Pausa longa","Long break","Pausa larga")))+'</label><input type="number" id="pmLong" min="1" max="90" value="'+cfg.long+'"></div>'+
+'<div class="field"><label>'+esc(t(L("Ciclos até a pausa longa","Cycles before long break","Ciclos hasta la pausa larga")))+'</label><input type="number" id="pmCycles" min="1" max="12" value="'+cfg.cycles+'"></div>'+
+'<div class="field"><label>'+esc(t(L("Som ao terminar","Sound when done","Sonido al terminar")))+'</label><div class="seg" id="pmSound"><button data-v="1" aria-pressed="'+cfg.sound+'">'+esc(t(L("Ligado","On","Activado")))+'</button><button data-v="0" aria-pressed="'+(!cfg.sound)+'">'+esc(t(L("Desligado","Off","Desactivado")))+'</button></div></div>'+
+'</div></div>'+
+'<div class="panel"><h3>'+esc(t(L("Hoje","Today","Hoy")))+'</h3><div class="stats">'+
+'<div class="stat"><b id="pmStatPomos">0</b><span>'+esc(t(L("pomodoros concluídos","pomodoros done","pomodoros completados")))+'</span></div>'+
+'<div class="stat"><b id="pmStatMin">0</b><span>'+esc(t(L("minutos de foco","focus minutes","minutos de enfoque")))+'</span></div>'+
+'<div class="stat"><b id="pmStatTasks">0</b><span>'+esc(t(L("tarefas concluídas","tasks done","tareas completadas")))+'</span></div></div></div>'+
+'<div class="panel"><h3>'+esc(t(L("Tarefas","Tasks","Tareas")))+'</h3>'+
+'<div class="opts"><div class="field" style="flex:2 1 220px"><label>'+esc(t(L("Nova tarefa","New task","Nueva tarea")))+'</label><input type="text" id="pmTaskInput" placeholder="'+esc(t(L("Ex.: revisar capítulo 3 de biologia","E.g. review biology chapter 3","Ej.: repasar el capítulo 3 de biología")))+'"></div>'+
+'<div class="field" style="flex:0 1 auto"><button class="btn primary" id="pmAddTask">'+esc(t(L("Adicionar","Add","Agregar")))+'</button></div></div>'+
+'<div id="pmTaskList" style="margin-top:8px"></div>'+
+'<p class="source-note">'+esc(t(L("Tarefas e estatísticas ficam salvas neste navegador. Toque no ▶ de uma tarefa para contar os pomodoros nela.","Tasks and stats are saved in this browser. Tap ▶ on a task to count pomodoros on it.","Las tareas y estadísticas se guardan en este navegador. Toca ▶ en una tarea para contar los pomodoros en ella.")))+'</p></div>';
+var activeTask=-1;
+function phaseName(){return phase==="focus"?t(L("Hora de focar","Time to focus","Hora de enfocarse")):(phase==="short"?t(L("Pausa curta — respire","Short break — breathe","Pausa corta — respira")):t(L("Pausa longa — descanse","Long break — rest","Pausa larga — descansa")));}
+function draw(){
+$("#pmClock").textContent=mmss(remaining);
+$("#pmRing").style.strokeDashoffset=String(553*(1-(total?remaining/total:0)));
+$("#pmRing").setAttribute("stroke",phase==="focus"?"var(--accent)":"var(--bamboo)");
+var pl=$("#pmPhase");pl.textContent=phaseName()+" · "+t(L("ciclo","cycle","ciclo"))+" "+cycle+"/"+cfg.cycles;pl.className="phase-label"+(phase==="focus"?"":" break");
+$("#pmDots").innerHTML=Array.apply(null,{length:cfg.cycles}).map(function(_,i){return '<span class="'+(i<cycle-1||(phase!=="focus"&&i<cycle)?"done":"")+'"></span>';}).join("");
+$("#pmToggle").textContent=running?t(L("Pausar","Pause","Pausar")):t(L("Começar","Start","Empezar"));
+$("#pmSkip").textContent=t(L("Pular fase","Skip phase","Saltar fase"));
+$("#pmReset").textContent=t(L("Reiniciar","Reset","Reiniciar"));
+$("#pmStatPomos").textContent=stats[todayKey].pomos;
+$("#pmStatMin").textContent=stats[todayKey].focusMin;
+$("#pmStatTasks").textContent=tasks.filter(function(x){return x.done;}).length;
+}
+function drawTasks(){
+var list=$("#pmTaskList");
+if(!tasks.length){list.innerHTML='<p class="empty-note">'+esc(t(L("Nenhuma tarefa ainda. Adicione a primeira acima.","No tasks yet. Add the first one above.","Aún no hay tareas. Agrega la primera arriba.")))+'</p>';return;}
+list.innerHTML=tasks.map(function(task,i){
+return '<div class="task-item'+(task.done?" done":"")+'"><button class="icon-btn" data-act="toggle" data-i="'+i+'" aria-label="OK">'+(task.done?"✓":"○")+'</button>'+
+'<span class="txt">'+esc(task.text)+'</span><span class="pomos">🍅 '+task.pomos+'</span>'+
+'<button class="icon-btn" data-act="active" data-i="'+i+'" aria-pressed="'+(activeTask===i)+'" title="'+esc(t(L("Tarefa atual","Current task","Tarea actual")))+'">'+(activeTask===i?"●":"▶")+'</button>'+
+'<button class="icon-btn" data-act="del" data-i="'+i+'" aria-label="×">×</button></div>';}).join("");
+$$("#pmTaskList button").forEach(function(b){b.addEventListener("click",function(){
+var i=+b.getAttribute("data-i"),act=b.getAttribute("data-act");
+if(act==="toggle")tasks[i].done=!tasks[i].done;
+else if(act==="del"){tasks.splice(i,1);if(activeTask===i)activeTask=-1;}
+else activeTask=activeTask===i?-1:i;
+store("pomodoro-tasks",tasks);drawTasks();draw();});});
+}
+function setPhase(p){phase=p;total=remaining=(p==="focus"?cfg.focus:(p==="short"?cfg.short:cfg.long))*60;draw();}
+function finishPhase(){
+if(cfg.sound)beep(3);
+if(phase==="focus"){
+stats[todayKey].pomos++;stats[todayKey].focusMin+=cfg.focus;store("pomodoro-stats",stats);
+if(activeTask>=0&&tasks[activeTask]){tasks[activeTask].pomos++;store("pomodoro-tasks",tasks);drawTasks();}
+toast(t(L("Pomodoro concluído! Hora da pausa.","Pomodoro done! Break time.","¡Pomodoro completado! Hora de la pausa.")));
+if(cycle>=cfg.cycles){setPhase("long");cycle=1;}else setPhase("short");
+}else{
+toast(t(L("Pausa acabou. Bora focar!","Break over. Back to focus!","Pausa terminada. ¡A enfocarse!")));
+if(phase==="short")cycle=Math.min(cycle+1,cfg.cycles);
+setPhase("focus");
+}
+endAt=Date.now()+remaining*1000;draw();
+}
+every(250,function(){if(!running)return;remaining=Math.max(0,(endAt-Date.now())/1000);if(remaining<=0)finishPhase();else draw();});
+$("#pmToggle").addEventListener("click",function(){running=!running;if(running)endAt=Date.now()+remaining*1000;draw();});
+$("#pmSkip").addEventListener("click",function(){finishPhase();});
+$("#pmReset").addEventListener("click",function(){running=false;cycle=1;setPhase("focus");});
+function readCfg(){cfg.focus=Math.max(1,parseNum($("#pmFocus").value)||25);cfg.short=Math.max(1,parseNum($("#pmShort").value)||5);
+cfg.long=Math.max(1,parseNum($("#pmLong").value)||15);cfg.cycles=Math.max(1,Math.min(12,parseNum($("#pmCycles").value)||4));
+store("pomodoro-cfg",cfg);if(!running)setPhase(phase);draw();}
+["pmFocus","pmShort","pmLong","pmCycles"].forEach(function(id){$("#"+id).addEventListener("change",readCfg);});
+$$("#pmSound button").forEach(function(b){b.addEventListener("click",function(){cfg.sound=b.getAttribute("data-v")==="1";store("pomodoro-cfg",cfg);
+$$("#pmSound button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});if(cfg.sound)beep(1);});});
+function addTask(){var v=$("#pmTaskInput").value.trim();if(!v)return;tasks.push({text:v,done:false,pomos:0});store("pomodoro-tasks",tasks);$("#pmTaskInput").value="";drawTasks();draw();}
+$("#pmAddTask").addEventListener("click",addTask);
+$("#pmTaskInput").addEventListener("keydown",function(e){if(e.key==="Enter")addTask();});
+drawTasks();draw();
+};
+
+/* ---------- 2. Flashcards ---------- */
+RENDER.flashcards=function(el){
+var cards=store("flashcards")||[];
+var queue=[],pos=0,flipped=false,session={known:0,unknown:0};
+el.innerHTML=
+'<div class="panel"><h3>'+esc(t(L("Estudar","Study","Estudiar")))+'</h3><div id="fcStage"></div>'+
+'<div class="btn-row"><button class="btn primary" id="fcStudyDue"></button><button class="btn" id="fcStudyAll"></button><button class="btn" id="fcShuffle"></button></div>'+
+'<p class="result-note" id="fcSummary"></p></div>'+
+'<div class="panel"><h3>'+esc(t(L("Novo cartão","New card","Nueva tarjeta")))+'</h3><div class="opts">'+
+'<div class="field"><label>'+esc(t(L("Frente (pergunta)","Front (question)","Frente (pregunta)")))+'</label><input type="text" id="fcFront" placeholder="'+esc(t(L("Ex.: capital da França","E.g. capital of France","Ej.: capital de Francia")))+'"></div>'+
+'<div class="field"><label>'+esc(t(L("Verso (resposta)","Back (answer)","Reverso (respuesta)")))+'</label><input type="text" id="fcBack" placeholder="'+esc(t(L("Ex.: Paris","E.g. Paris","Ej.: París")))+'"></div>'+
+'<div class="field" style="flex:0 1 auto"><button class="btn primary" id="fcAdd">'+esc(t(L("Adicionar cartão","Add card","Agregar tarjeta")))+'</button></div></div></div>'+
+'<div class="panel"><h3>'+esc(t(L("Importar e exportar (CSV)","Import and export (CSV)","Importar y exportar (CSV)")))+'</h3>'+
+'<div class="field"><label>'+esc(t(L("Cole linhas no formato frente;verso (também aceita vírgula ou tabulação)","Paste lines as front;back (comma or tab also work)","Pega líneas como frente;reverso (también coma o tabulación)")))+'</label>'+
+'<textarea id="fcCsv" placeholder="capital da França;Paris&#10;2 + 2;4"></textarea></div>'+
+'<div class="btn-row"><button class="btn" id="fcImport">'+esc(t(L("Importar texto","Import text","Importar texto")))+'</button>'+
+'<label class="btn" style="display:inline-flex;align-items:center">'+esc(t(L("Importar arquivo CSV","Import CSV file","Importar archivo CSV")))+'<input type="file" id="fcFile" accept=".csv,.txt,text/csv,text/plain" hidden></label>'+
+'<button class="btn" id="fcExport">'+esc(t(L("Exportar CSV","Export CSV","Exportar CSV")))+'</button>'+
+'<button class="btn" id="fcSample">'+esc(t(L("Baralho de exemplo","Sample deck","Mazo de ejemplo")))+'</button></div></div>'+
+'<div class="panel"><h3 id="fcListTitle"></h3><div id="fcList"></div>'+
+'<p class="source-note">'+esc(t(L("Repetição espaçada: acertou, o cartão volta em 1, 3, 7, 14, 30 e 60 dias; errou, volta na hora. Tudo salvo neste navegador.","Spaced repetition: get it right and the card returns in 1, 3, 7, 14, 30 and 60 days; miss it and it returns right away. All saved in this browser.","Repetición espaciada: si aciertas, la tarjeta vuelve en 1, 3, 7, 14, 30 y 60 días; si fallas, vuelve enseguida. Todo guardado en este navegador.")))+'</p></div>';
+function save(){store("flashcards",cards);}
+function dueCards(){var now=Date.now();return cards.filter(function(c){return (c.due||0)<=now;});}
+function summary(){
+var due=dueCards().length;
+$("#fcSummary").innerHTML=cards.length?("<b>"+cards.length+"</b> "+esc(t(L("cartões no baralho","cards in deck","tarjetas en el mazo")))+" · <b>"+due+"</b> "+esc(t(L("para revisar agora","due for review now","para repasar ahora")))):"";
+$("#fcStudyDue").textContent=t(L("Estudar os de hoje","Study due cards","Estudiar las de hoy"))+" ("+due+")";
+$("#fcStudyAll").textContent=t(L("Estudar todos","Study all","Estudiar todas"));
+$("#fcShuffle").textContent=t(L("Embaralhar fila","Shuffle queue","Mezclar cola"));
+}
+function drawStage(){
+var stage=$("#fcStage");
+if(!cards.length){stage.innerHTML='<p class="empty-note">'+esc(t(L("Seu baralho está vazio. Crie um cartão, importe um CSV ou carregue o exemplo.","Your deck is empty. Create a card, import a CSV or load the sample.","Tu mazo está vacío. Crea una tarjeta, importa un CSV o carga el ejemplo.")))+'</p>';summary();return;}
+if(!queue.length||pos>=queue.length){
+stage.innerHTML='<p class="empty-note">'+(session.known+session.unknown>0?
+esc(t(L("Sessão concluída:","Session done:","Sesión completada:")))+" <b>"+session.known+"</b> "+esc(t(L("sabia","known","sabía")))+" · <b>"+session.unknown+"</b> "+esc(t(L("a revisar","to review","por repasar")))+".":
+esc(t(L("Toque em “Estudar os de hoje” para começar a revisão.","Tap “Study due cards” to start reviewing.","Toca “Estudiar las de hoy” para empezar el repaso."))))+'</p>';
+summary();return;}
+var card=queue[pos];
+stage.innerHTML='<p class="result-note" style="margin:0 0 8px">'+esc(t(L("Cartão","Card","Tarjeta")))+' '+(pos+1)+' / '+queue.length+' · '+esc(t(L("nível","level","nivel")))+' '+(card.level||0)+'</p>'+
+'<div class="flash-stage"><div class="flash-card'+(flipped?" flipped":"")+'" id="fcCard" role="button" tabindex="0" aria-label="'+esc(t(L("Virar cartão","Flip card","Voltear tarjeta")))+'">'+
+'<div class="flash-face front"><span class="side">'+esc(t(L("Frente · toque para virar","Front · tap to flip","Frente · toca para voltear")))+'</span><span class="content">'+esc(card.front)+'</span></div>'+
+'<div class="flash-face back"><span class="side">'+esc(t(L("Verso","Back","Reverso")))+'</span><span class="content">'+esc(card.back)+'</span></div></div></div>'+
+(flipped?'<div class="btn-row"><button class="btn bad" id="fcNo">'+esc(t(L("Não sei","Don’t know","No sé")))+'</button><button class="btn good" id="fcYes">'+esc(t(L("Sei ✓","I know it ✓","Lo sé ✓")))+'</button></div>':
+'<div class="btn-row"><button class="btn primary" id="fcFlip">'+esc(t(L("Mostrar resposta","Show answer","Mostrar respuesta")))+'</button></div>');
+var flip=function(){flipped=!flipped;drawStage();};
+$("#fcCard").addEventListener("click",flip);
+if($("#fcFlip"))$("#fcFlip").addEventListener("click",flip);
+if($("#fcYes"))$("#fcYes").addEventListener("click",function(){answer(true);});
+if($("#fcNo"))$("#fcNo").addEventListener("click",function(){answer(false);});
+summary();
+}
+function answer(known){
+var card=queue[pos];var r=srsNext(card.level||0,known,Date.now());
+card.level=r.level;card.due=r.due;save();
+if(known)session.known++;else{session.unknown++;queue.push(card);}
+pos++;flipped=false;drawStage();drawList();
+}
+function startStudy(list){
+if(!list.length){toast(t(L("Nada para revisar agora. Volte mais tarde ou estude todos.","Nothing due right now. Come back later or study all.","Nada para repasar ahora. Vuelve más tarde o estudia todas.")));return;}
+queue=list.slice();pos=0;flipped=false;session={known:0,unknown:0};drawStage();
+}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var tmp=a[i];a[i]=a[j];a[j]=tmp;}return a;}
+function drawList(){
+$("#fcListTitle").textContent=t(L("Meus cartões","My cards","Mis tarjetas"))+" ("+cards.length+")";
+var list=$("#fcList");
+if(!cards.length){list.innerHTML='<p class="empty-note">—</p>';summary();return;}
+list.innerHTML=cards.map(function(c,i){
+var dueTxt=(c.due||0)<=Date.now()?t(L("revisar agora","due now","repasar ahora")):t(L("volta em","back on","vuelve el"))+" "+new Date(c.due).toLocaleDateString(locale());
+return '<div class="list-item"><span class="grow"><b>'+esc(c.front)+'</b> → '+esc(c.back)+'</span><span class="meta">'+esc(t(L("nível","level","nivel")))+' '+(c.level||0)+' · '+esc(dueTxt)+'</span><button class="icon-btn" data-i="'+i+'" aria-label="×">×</button></div>';}).join("");
+$$("#fcList button").forEach(function(b){b.addEventListener("click",function(){cards.splice(+b.getAttribute("data-i"),1);save();queue=[];drawList();drawStage();});});
+summary();
+}
+$("#fcStudyDue").addEventListener("click",function(){startStudy(dueCards());});
+$("#fcStudyAll").addEventListener("click",function(){startStudy(cards);});
+$("#fcShuffle").addEventListener("click",function(){if(queue.length>pos+1){var head=queue.slice(0,pos),tail=shuffle(queue.slice(pos));queue=head.concat(tail);flipped=false;drawStage();toast(t(L("Fila embaralhada","Queue shuffled","Cola mezclada")));}else toast(t(L("Comece uma sessão para embaralhar","Start a session to shuffle","Inicia una sesión para mezclar")));});
+function addCard(){var f=$("#fcFront").value.trim(),b=$("#fcBack").value.trim();
+if(!f||!b){toast(t(L("Preencha frente e verso","Fill in front and back","Completa frente y reverso")));return;}
+cards.push({front:f,back:b,level:0,due:0});save();$("#fcFront").value="";$("#fcBack").value="";$("#fcFront").focus();drawList();drawStage();}
+$("#fcAdd").addEventListener("click",addCard);
+$("#fcBack").addEventListener("keydown",function(e){if(e.key==="Enter")addCard();});
+function importText(text){var parsed=parseCardsCSV(text);
+if(!parsed.length){toast(t(L("Nenhum cartão válido encontrado","No valid cards found","Ninguna tarjeta válida encontrada")));return;}
+parsed.forEach(function(p){cards.push({front:p.front,back:p.back,level:0,due:0});});save();drawList();drawStage();
+toast(parsed.length+" "+t(L("cartões importados","cards imported","tarjetas importadas")));}
+$("#fcImport").addEventListener("click",function(){importText($("#fcCsv").value);$("#fcCsv").value="";});
+$("#fcFile").addEventListener("change",function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){importText(String(r.result));};r.readAsText(f);});
+$("#fcExport").addEventListener("click",function(){
+if(!cards.length){toast(t(L("Baralho vazio","Empty deck","Mazo vacío")));return;}
+download("bambuestudo-flashcards.csv","frente;verso\n"+cards.map(function(c){return '"'+c.front.replace(/"/g,'""')+'";"'+c.back.replace(/"/g,'""')+'"';}).join("\n"));});
+$("#fcSample").addEventListener("click",function(){
+var sample=t(L("capital da França;Paris\ncapital do Japão;Tóquio\ncapital da Austrália;Camberra\nH2O é a fórmula de quê?;Água\nQuem pintou a Mona Lisa?;Leonardo da Vinci\nMaior planeta do Sistema Solar;Júpiter",
+"capital of France;Paris\ncapital of Japan;Tokyo\ncapital of Australia;Canberra\nH2O is the formula for what?;Water\nWho painted the Mona Lisa?;Leonardo da Vinci\nLargest planet in the Solar System;Jupiter",
+"capital de Francia;París\ncapital de Japón;Tokio\ncapital de Australia;Canberra\n¿H2O es la fórmula de qué?;Agua\n¿Quién pintó la Mona Lisa?;Leonardo da Vinci\nPlaneta más grande del Sistema Solar;Júpiter"));
+importText(sample);});
+drawList();drawStage();
+};
+</script>
+<script>
+"use strict";
+/* ---------- 3. Tabuada ---------- */
+RENDER.tabuada=function(el){
+var tables=[2,3,4,5,6,7,8,9],selTables={2:1,3:1,4:1,5:1,6:1,7:1,8:1,9:1},ops={x:1},sheet=[],showKey=false;
+var drill=null;
+el.innerHTML=
+'<div class="panel"><h3>'+esc(t(L("Montar a folha de exercícios","Build the exercise sheet","Armar la hoja de ejercicios")))+'</h3>'+
+'<div class="field"><label>'+esc(t(L("Tabuadas","Times tables","Tablas")))+'</label><div class="chips" style="justify-content:flex-start;margin:6px 0" id="tbTables">'+
+tables.map(function(n){return '<button class="chip" data-n="'+n+'" aria-pressed="true">'+n+'</button>';}).join("")+'</div></div>'+
+'<div class="field"><label>'+esc(t(L("Operações","Operations","Operaciones")))+'</label><div class="chips" style="justify-content:flex-start;margin:6px 0" id="tbOps">'+
+[["x","× "+t(L("multiplicação","multiplication","multiplicación"))],["/","÷ "+t(L("divisão","division","división"))],["+","+ "+t(L("adição","addition","suma"))],["-","− "+t(L("subtração","subtraction","resta"))]].map(function(o){
+return '<button class="chip" data-op="'+o[0]+'" aria-pressed="'+(o[0]==="x")+'">'+esc(o[1])+'</button>';}).join("")+'</div></div>'+
+'<div class="opts"><div class="field"><label>'+esc(t(L("Quantidade de questões","Number of questions","Cantidad de preguntas")))+'</label><select id="tbQty"><option>10</option><option selected>20</option><option>30</option><option>50</option><option>100</option></select></div></div>'+
+'<div class="btn-row"><button class="btn primary" id="tbGen">'+esc(t(L("Gerar folha","Generate sheet","Generar hoja")))+'</button>'+
+'<button class="btn" id="tbKey"></button><button class="btn" id="tbDownload">'+esc(t(L("Baixar folha (.txt)","Download sheet (.txt)","Descargar hoja (.txt)")))+'</button></div>'+
+'<p class="source-note">'+esc(t(L("Para imprimir: gere a folha e use o imprimir do seu navegador ou celular — a página sai limpa, só com os exercícios.","To print: generate the sheet and use your browser or phone print option — the page comes out clean, with just the exercises.","Para imprimir: genera la hoja y usa la opción de imprimir de tu navegador o celular — la página sale limpia, solo con los ejercicios.")))+'</p></div>'+
+'<div class="panel" id="tbSheetPanel" hidden><h3>'+esc(t(L("Folha de exercícios","Exercise sheet","Hoja de ejercicios")))+'</h3><div class="sheet" id="tbSheet"></div></div>'+
+'<div class="panel"><h3>'+esc(t(L("Treino cronometrado","Timed drill","Práctica cronometrada")))+'</h3><div id="tbDrill"></div></div>';
+function chosenTables(){return tables.filter(function(n){return selTables[n];});}
+function chosenOps(){return Object.keys(ops).filter(function(o){return ops[o];});}
+$$("#tbTables .chip").forEach(function(c){c.addEventListener("click",function(){var n=c.getAttribute("data-n");selTables[n]=!selTables[n];c.setAttribute("aria-pressed",selTables[n]?"true":"false");});});
+$$("#tbOps .chip").forEach(function(c){c.addEventListener("click",function(){var o=c.getAttribute("data-op");ops[o]=!ops[o];c.setAttribute("aria-pressed",ops[o]?"true":"false");});});
+function drawSheet(){
+$("#tbSheetPanel").hidden=!sheet.length;
+$("#tbKey").textContent=showKey?t(L("Esconder gabarito","Hide answer key","Ocultar respuestas")):t(L("Mostrar gabarito","Show answer key","Mostrar respuestas"));
+$("#tbSheet").innerHTML=sheet.map(function(q,i){return '<div class="q">'+(i+1)+") "+esc(q.text)+" = "+(showKey?'<span class="ans">'+q.ans+"</span>":"____")+"</div>";}).join("");
+}
+$("#tbGen").addEventListener("click",function(){
+var tb=chosenTables(),op=chosenOps();
+if(!tb.length||!op.length){toast(t(L("Escolha ao menos uma tabuada e uma operação","Pick at least one table and one operation","Elige al menos una tabla y una operación")));return;}
+var qty=+$("#tbQty").value,seen={},out=[],guard=0;
+while(out.length<qty&&guard++<qty*40){var q=makeQuestion(tb,op,Math.random);if(seen[q.text])continue;seen[q.text]=1;out.push(q);}
+sheet=out;showKey=false;drawSheet();});
+$("#tbKey").addEventListener("click",function(){showKey=!showKey;drawSheet();});
+$("#tbDownload").addEventListener("click",function(){
+if(!sheet.length){toast(t(L("Gere a folha primeiro","Generate the sheet first","Genera la hoja primero")));return;}
+var txt=t(L("Folha de exercícios — BambuEstudo","Exercise sheet — BambuEstudo","Hoja de ejercicios — BambuEstudo"))+"\n\n"+
+sheet.map(function(q,i){return (i+1)+") "+q.text+" = ____";}).join("\n")+
+"\n\n"+t(L("Gabarito","Answer key","Respuestas"))+": "+sheet.map(function(q,i){return (i+1)+") "+q.ans;}).join("  ");
+download("bambuestudo-tabuada.txt",txt);});
+function drawDrill(){
+var d=$("#tbDrill");
+if(!drill){d.innerHTML='<p class="empty-note">'+esc(t(L("Responda o máximo de contas em 60 segundos usando as tabuadas e operações escolhidas acima.","Answer as many problems as you can in 60 seconds using the tables and operations chosen above.","Responde la mayor cantidad de cuentas en 60 segundos con las tablas y operaciones elegidas arriba.")))+'</p>'+
+'<div class="btn-row"><button class="btn primary" id="tbStart">'+esc(t(L("Começar treino (60s)","Start drill (60s)","Empezar práctica (60s)")))+'</button></div>';
+$("#tbStart").addEventListener("click",startDrill);return;}
+if(drill.over){var acc=drill.total?Math.round(drill.right/drill.total*100):0;
+d.innerHTML='<div class="stats"><div class="stat"><b>'+drill.right+'</b><span>'+esc(t(L("acertos","correct","aciertos")))+'</span></div>'+
+'<div class="stat"><b>'+drill.total+'</b><span>'+esc(t(L("respondidas","answered","respondidas")))+'</span></div>'+
+'<div class="stat"><b>'+acc+'%</b><span>'+esc(t(L("precisão","accuracy","precisión")))+'</span></div>'+
+'<div class="stat"><b>'+drill.best+'</b><span>'+esc(t(L("maior sequência","best streak","mejor racha")))+'</span></div></div>'+
+'<div class="btn-row"><button class="btn primary" id="tbAgain">'+esc(t(L("Treinar de novo","Drill again","Practicar otra vez")))+'</button></div>';
+$("#tbAgain").addEventListener("click",startDrill);return;}
+d.innerHTML='<div class="stats"><div class="stat"><b id="tbTime">'+drill.left+'s</b><span>'+esc(t(L("tempo","time","tiempo")))+'</span></div>'+
+'<div class="stat"><b>'+drill.right+'/'+drill.total+'</b><span>'+esc(t(L("acertos","correct","aciertos")))+'</span></div>'+
+'<div class="stat"><b>🔥 '+drill.streak+'</b><span>'+esc(t(L("sequência","streak","racha")))+'</span></div></div>'+
+'<div class="drill-q">'+esc(drill.q.text)+' = ?</div>'+
+'<div class="drill-feedback '+(drill.fbClass||"")+'">'+esc(drill.fb||"")+'</div>'+
+'<div class="opts" style="justify-content:center"><div class="field" style="flex:0 1 180px"><input type="number" id="tbAns" inputmode="numeric" autocomplete="off" aria-label="'+esc(t(L("Sua resposta","Your answer","Tu respuesta")))+'"></div>'+
+'<div class="field" style="flex:0 1 auto"><button class="btn primary" id="tbCheck">'+esc(t(L("Responder","Answer","Responder")))+'</button></div></div>';
+var input=$("#tbAns");input.focus();
+function check(){var v=parseNum(input.value);if(!isFinite(v))return;drill.total++;
+if(v===drill.q.ans){drill.right++;drill.streak++;drill.best=Math.max(drill.best,drill.streak);drill.fb=t(L("Certo! ✓","Correct! ✓","¡Correcto! ✓"));drill.fbClass="ok";}
+else{drill.streak=0;drill.fb=t(L("Era","It was","Era"))+" "+drill.q.ans;drill.fbClass="no";}
+drill.q=makeQuestion(chosenTables().length?chosenTables():[2],chosenOps().length?chosenOps():["x"],Math.random);drawDrill();}
+$("#tbCheck").addEventListener("click",check);
+input.addEventListener("keydown",function(e){if(e.key==="Enter")check();});
+}
+function startDrill(){
+if(!chosenTables().length||!chosenOps().length){toast(t(L("Escolha ao menos uma tabuada e uma operação","Pick at least one table and one operation","Elige al menos una tabla y una operación")));return;}
+drill={left:60,right:0,total:0,streak:0,best:0,over:false,fb:"",q:makeQuestion(chosenTables(),chosenOps(),Math.random)};
+drawDrill();
+var id=every(1000,function(){if(!drill||drill.over)return;drill.left--;
+var elT=$("#tbTime");if(elT)elT.textContent=drill.left+"s";
+if(drill.left<=0){drill.over=true;beep(2);drawDrill();}});
+}
+drawSheet();drawDrill();
+};
+
+/* ---------- 4. ENEM ---------- */
+RENDER.enem=function(el){
+var areas=[
+["ling",L("Linguagens e Códigos","Languages & Codes","Lenguajes y Códigos")],
+["hum",L("Ciências Humanas","Human Sciences","Ciencias Humanas")],
+["nat",L("Ciências da Natureza","Natural Sciences","Ciencias de la Naturaleza")],
+["mat",L("Matemática","Mathematics","Matemática")],
+["red",L("Redação","Essay","Redacción")]];
+var saved=store("enem")||{};
+el.innerHTML='<div class="panel"><h3>'+esc(t(L("Suas notas por área (0 a 1000)","Your scores by area (0 to 1000)","Tus notas por área (0 a 1000)")))+'</h3>'+
+areas.map(function(a){var s=saved[a[0]]||{};
+return '<div class="opts" style="margin-bottom:10px"><div class="field" style="flex:2 1 180px"><label>'+esc(t(a[1]))+'</label><input type="number" id="en-'+a[0]+'" min="0" max="1000" step="0.1" inputmode="decimal" placeholder="0–1000" value="'+(s.v!=null?s.v:"")+'"></div>'+
+'<div class="field"><label>'+esc(t(L("Peso no curso","Course weight","Peso en la carrera")))+'</label><input type="number" id="enw-'+a[0]+'" min="0" step="0.5" inputmode="decimal" value="'+(s.w!=null?s.w:1)+'"></div></div>';}).join("")+
+'<div class="opts"><div class="field"><label>'+esc(t(L("Sua meta de média","Your target average","Tu meta de media")))+'</label><input type="number" id="enGoal" min="0" max="1000" inputmode="decimal" placeholder="'+esc(t(L("Ex.: 720","E.g. 720","Ej.: 720")))+'" value="'+(saved.goal!=null?saved.goal:"")+'"></div></div>'+
+'<div id="enResult" style="margin-top:16px"></div>'+
+'<p class="source-note">'+esc(t(L("As notas das áreas do ENEM são calculadas pela TRI (Teoria de Resposta ao Item): acertar questões difíceis vale mais. Este simulador parte das notas que você já tem ou estima. Confira os pesos oficiais do curso no edital do SISU/universidade.","ENEM area scores use IRT (TRI): harder questions are worth more. This simulator starts from the scores you have or estimate. Check the official course weights in the SISU/university notice.","Las notas de las áreas del ENEM se calculan por TRI: acertar preguntas difíciles vale más. Este simulador parte de las notas que ya tienes o estimas. Revisa los pesos oficiales de la carrera en el edital del SISU/universidad.")))+'</p></div>';
+function calc(){
+var items=[],data={};
+areas.forEach(function(a){var v=parseNum($("#en-"+a[0]).value),w=parseNum($("#enw-"+a[0]).value);
+data[a[0]]={v:isFinite(v)?v:null,w:isFinite(w)?w:1};
+items.push({id:a[0],name:a[1],v:v,w:isFinite(w)&&w>0?w:0});});
+var goal=parseNum($("#enGoal").value);data.goal=isFinite(goal)?goal:null;store("enem",data);
+var filled=items.filter(function(i){return isFinite(i.v);});
+var box=$("#enResult");
+if(!filled.length){box.innerHTML='<p class="empty-note">'+esc(t(L("Preencha ao menos uma nota para ver a média.","Enter at least one score to see the average.","Completa al menos una nota para ver la media.")))+'</p>';return;}
+var simple=filled.reduce(function(s,i){return s+i.v;},0)/filled.length;
+var weighted=weightedAvg(filled);
+var html='<div class="stats"><div class="stat"><b>'+fmt(simple,1)+'</b><span>'+esc(t(L("média simples","simple average","media simple")))+' ('+filled.length+'/5)</span></div>'+
+'<div class="stat"><b>'+fmt(weighted,1)+'</b><span>'+esc(t(L("média ponderada","weighted average","media ponderada")))+'</span></div>';
+if(isFinite(goal)){var diff=weighted-goal;
+html+='<div class="stat"><b>'+(diff>=0?"+":"")+fmt(diff,1)+'</b><span>'+esc(diff>=0?t(L("acima da meta 🎉","above your goal 🎉","sobre la meta 🎉")):t(L("abaixo da meta","below your goal","bajo la meta")))+'</span></div>';}
+html+='</div>';
+var missing=items.filter(function(i){return !isFinite(i.v);});
+if(isFinite(goal)&&missing.length){
+var remW=missing.reduce(function(s,i){return s+(i.w||1);},0);
+var need=neededScore(filled.map(function(i){return {v:i.v,w:i.w||1};}),goal,remW);
+html+='<p class="result-note">'+esc(t(L("Para bater a meta ponderada de","To hit the weighted goal of","Para alcanzar la meta ponderada de")))+' <b>'+fmt(goal,0)+'</b>, '+
+esc(t(L("você precisa de média","you need an average of","necesitas una media de")))+' <b>'+fmt(need,1)+'</b> '+
+esc(t(L("nas áreas que faltam","in the remaining areas","en las áreas que faltan")))+' ('+missing.map(function(i){return esc(t(i.name));}).join(", ")+').'+
+(need>1000?' '+esc(t(L("Acima de 1000: meta inalcançável com essas notas — revise a meta ou melhore as áreas já preenchidas.","Above 1000: unreachable with these scores — revise the goal or improve the filled areas.","Sobre 1000: meta inalcanzable con estas notas — revisa la meta o mejora las áreas completadas."))):"")+'</p>';
+}
+if(filled.length<5)html+='<p class="result-note">'+esc(t(L("Média calculada só com as áreas preenchidas. Complete as 5 para o resultado final.","Average computed only from filled areas. Complete all 5 for the final result.","Media calculada solo con las áreas completadas. Completa las 5 para el resultado final.")))+'</p>';
+box.innerHTML=html;
+}
+areas.forEach(function(a){$("#en-"+a[0]).addEventListener("input",calc);$("#enw-"+a[0]).addEventListener("input",calc);});
+$("#enGoal").addEventListener("input",calc);calc();
+};
+
+/* ---------- 5. Unidades ---------- */
+RENDER.unidades=function(el){
+var cat="length";
+el.innerHTML='<div class="panel"><div class="chips" style="justify-content:flex-start;margin:0 0 14px" id="unCats">'+
+Object.keys(UNITS).map(function(k){return '<button class="chip" data-cat="'+k+'" aria-pressed="'+(k===cat)+'">'+esc(t(UNITS[k].label))+'</button>';}).join("")+'</div>'+
+'<div class="opts"><div class="field" style="flex:1 1 120px"><label>'+esc(t(L("Valor","Value","Valor")))+'</label><input type="number" id="unVal" inputmode="decimal" value="1"></div>'+
+'<div class="field" style="flex:2 1 170px"><label>'+esc(t(L("De","From","De")))+'</label><select id="unFrom"></select></div>'+
+'<div class="field" style="flex:0 1 auto"><button class="btn" id="unSwap" aria-label="'+esc(t(L("Inverter","Swap","Invertir")))+'">⇄</button></div>'+
+'<div class="field" style="flex:2 1 170px"><label>'+esc(t(L("Para","To","A")))+'</label><select id="unTo"></select></div></div>'+
+'<div class="stats" style="margin-top:16px"><div class="stat"><b id="unResult">—</b><span id="unResultLabel"></span></div></div>'+
+'<div id="unTable" style="margin-top:16px"></div></div>';
+function fillSelects(){
+var units=UNITS[cat].units,keys=Object.keys(units);
+var opts=keys.map(function(k){return '<option value="'+k+'">'+esc(t(units[k][1]))+'</option>';}).join("");
+$("#unFrom").innerHTML=opts;$("#unTo").innerHTML=opts;
+$("#unFrom").value=UNITS[cat].base;
+$("#unTo").value=keys.filter(function(k){return k!==UNITS[cat].base;})[0]||keys[0];
+}
+function smartFmt(n){if(!isFinite(n))return "—";var a=Math.abs(n);
+if(a!==0&&(a<0.0001||a>=1e12))return n.toExponential(4).replace(".",LANG==="en"?".":",");
+return fmt(n,a>=1000?2:(a>=1?4:6)).replace(/([.,]\d*?)0+$/,"$1").replace(/[.,]$/,"");}
+function calc(){
+var v=parseNum($("#unVal").value),from=$("#unFrom").value,to=$("#unTo").value;
+var units=UNITS[cat].units;
+if(!isFinite(v)){$("#unResult").textContent="—";$("#unTable").innerHTML="";return;}
+var r=convertUnit(cat,from,to,v);
+$("#unResult").textContent=smartFmt(r);
+$("#unResultLabel").textContent=smartFmt(v)+" "+t(units[from][1])+" = "+smartFmt(r)+" "+t(units[to][1]);
+$("#unTable").innerHTML='<table class="plain"><tr><th>'+esc(t(L("Unidade","Unit","Unidad")))+'</th><th>'+esc(t(L("Equivale a","Equals","Equivale a")))+'</th></tr>'+
+Object.keys(units).map(function(k){return "<tr><td>"+esc(t(units[k][1]))+"</td><td>"+smartFmt(convertUnit(cat,from,k,v))+"</td></tr>";}).join("")+"</table>";
+}
+$$("#unCats .chip").forEach(function(c){c.addEventListener("click",function(){cat=c.getAttribute("data-cat");
+$$("#unCats .chip").forEach(function(x){x.setAttribute("aria-pressed",x===c?"true":"false");});fillSelects();calc();});});
+$("#unVal").addEventListener("input",calc);$("#unFrom").addEventListener("change",calc);$("#unTo").addEventListener("change",calc);
+$("#unSwap").addEventListener("click",function(){var f=$("#unFrom").value;$("#unFrom").value=$("#unTo").value;$("#unTo").value=f;calc();});
+fillSelects();calc();
+};
+
+/* ---------- 6. Cronômetro de prova ---------- */
+RENDER.prova=function(el){
+var st=null;
+el.innerHTML='<div class="panel"><h3>'+esc(t(L("Configurar a prova","Set up the exam","Configurar el examen")))+'</h3><div class="opts">'+
+'<div class="field"><label>'+esc(t(L("Duração (horas)","Duration (hours)","Duración (horas)")))+'</label><input type="number" id="pvHours" min="0" max="12" step="0.5" inputmode="decimal" value="4.5"></div>'+
+'<div class="field"><label>'+esc(t(L("Questões","Questions","Preguntas")))+'</label><input type="number" id="pvQs" min="1" max="500" inputmode="numeric" value="90"></div>'+
+'<div class="field" style="flex:0 1 auto"><button class="btn primary" id="pvStart">'+esc(t(L("Começar prova","Start exam","Empezar examen")))+'</button></div></div>'+
+'<p class="result-note" id="pvPerQ"></p></div><div id="pvStage"></div>';
+function perQ(){var h=parseNum($("#pvHours").value),q=parseNum($("#pvQs").value);
+if(isFinite(h)&&isFinite(q)&&h>0&&q>0)$("#pvPerQ").innerHTML=esc(t(L("Tempo por questão:","Time per question:","Tiempo por pregunta:")))+" <b>"+mmss(h*3600/q)+"</b> ("+fmt(h*60/q,1)+" min)";
+else $("#pvPerQ").textContent="";}
+$("#pvHours").addEventListener("input",perQ);$("#pvQs").addEventListener("input",perQ);perQ();
+function draw(){
+var s=$("#pvStage");if(!st){s.innerHTML="";return;}
+var now=Date.now(),elapsed=st.paused?st.elapsedAtPause:(now-st.startAt)/1000;
+var remaining=st.total-elapsed,per=st.total/st.questions;
+var idealDone=Math.min(st.questions,elapsed/per),pace=st.done-idealDone;
+var paceTxt=st.done>=st.questions?t(L("Prova concluída 🎉","Exam finished 🎉","Examen terminado 🎉")):
+(Math.abs(pace)<0.5?t(L("No ritmo certo ✓","Right on pace ✓","En el ritmo correcto ✓")):
+pace>0?t(L("Adiantado","Ahead","Adelantado"))+" "+fmt(pace,1)+" "+t(L("questões","questions","preguntas")):
+t(L("Atrasado","Behind","Atrasado"))+" "+fmt(-pace,1)+" "+t(L("questões — acelere","questions — speed up","preguntas — acelera")));
+s.innerHTML='<div class="panel"><div class="phase-label'+(remaining<0?" break":"")+'">'+esc(remaining>=0?t(L("Tempo restante","Time remaining","Tiempo restante")):t(L("Tempo esgotado!","Time is up!","¡Tiempo agotado!")))+'</div>'+
+'<div class="big-clock">'+hhmmss(Math.abs(remaining))+'</div>'+
+'<div class="progress"><div style="width:'+Math.min(100,elapsed/st.total*100)+'%"></div></div>'+
+'<div class="stats" style="margin-top:14px"><div class="stat"><b>'+Math.min(st.done+1,st.questions)+' / '+st.questions+'</b><span>'+esc(t(L("questão atual","current question","pregunta actual")))+'</span></div>'+
+'<div class="stat"><b>'+mmss(per)+'</b><span>'+esc(t(L("tempo por questão","time per question","tiempo por pregunta")))+'</span></div>'+
+'<div class="stat"><b>'+hhmmss(elapsed)+'</b><span>'+esc(t(L("tempo decorrido","elapsed time","tiempo transcurrido")))+'</span></div></div>'+
+'<p class="result-note" style="text-align:center"><b>'+esc(paceTxt)+'</b></p>'+
+'<div class="btn-row" style="justify-content:center"><button class="btn primary" id="pvNext" '+(st.done>=st.questions?"disabled":"")+'>'+esc(t(L("Terminei esta questão ✓","Done with this question ✓","Terminé esta pregunta ✓")))+'</button>'+
+'<button class="btn" id="pvPause">'+esc(st.paused?t(L("Continuar","Resume","Continuar")):t(L("Pausar","Pause","Pausar")))+'</button>'+
+'<button class="btn" id="pvStop">'+esc(t(L("Encerrar","End","Terminar")))+'</button></div></div>';
+$("#pvNext").addEventListener("click",function(){st.done++;if(st.done>=st.questions)beep(3);draw();});
+$("#pvPause").addEventListener("click",function(){
+if(st.paused){st.startAt=Date.now()-st.elapsedAtPause*1000;st.paused=false;}
+else{st.elapsedAtPause=(Date.now()-st.startAt)/1000;st.paused=true;}draw();});
+$("#pvStop").addEventListener("click",function(){st=null;draw();});
+}
+$("#pvStart").addEventListener("click",function(){
+var h=parseNum($("#pvHours").value),q=Math.round(parseNum($("#pvQs").value));
+if(!(h>0)||!(q>0)){toast(t(L("Preencha duração e questões","Enter duration and questions","Completa duración y preguntas")));return;}
+st={total:h*3600,questions:q,done:0,startAt:Date.now(),paused:false,elapsedAtPause:0,alerted:false};draw();
+every(500,function(){if(!st||st.paused)return;
+var remaining=st.total-(Date.now()-st.startAt)/1000;
+if(remaining<=0&&!st.alerted){st.alerted=true;beep(4);toast(t(L("Tempo esgotado!","Time is up!","¡Tiempo agotado!")));}
+draw();});});
+};
+</script>
+<script>
+"use strict";
+/* ---------- 7. Plano de estudos ---------- */
+RENDER.plano=function(el){
+var DAYNAMES=[L("Segunda","Monday","Lunes"),L("Terça","Tuesday","Martes"),L("Quarta","Wednesday","Miércoles"),L("Quinta","Thursday","Jueves"),L("Sexta","Friday","Viernes"),L("Sábado","Saturday","Sábado"),L("Domingo","Sunday","Domingo")];
+var saved=store("plano")||{subjects:[{name:"Matemática",weight:3},{name:"Português",weight:2},{name:"História",weight:1}],days:[0,1,2,3,4],hours:2,block:50};
+var subjects=saved.subjects,daysSel={};saved.days.forEach(function(d){daysSel[d]=1;});
+el.innerHTML='<div class="panel"><h3>'+esc(t(L("Matérias e dificuldade","Subjects and difficulty","Materias y dificultad")))+'</h3><div id="plSubjects"></div>'+
+'<div class="btn-row"><button class="btn" id="plAddSubject">+ '+esc(t(L("Adicionar matéria","Add subject","Agregar materia")))+'</button></div>'+
+'<div class="field" style="margin-top:14px"><label>'+esc(t(L("Dias de estudo","Study days","Días de estudio")))+'</label><div class="chips" style="justify-content:flex-start;margin:6px 0" id="plDays">'+
+DAYNAMES.map(function(d,i){return '<button class="chip" data-d="'+i+'" aria-pressed="'+!!daysSel[i]+'">'+esc(t(d))+'</button>';}).join("")+'</div></div>'+
+'<div class="opts"><div class="field"><label>'+esc(t(L("Horas por dia","Hours per day","Horas por día")))+'</label><input type="number" id="plHours" min="0.5" max="16" step="0.5" inputmode="decimal" value="'+saved.hours+'"></div>'+
+'<div class="field"><label>'+esc(t(L("Duração do bloco","Block length","Duración del bloque")))+'</label><select id="plBlock"><option value="25"'+(saved.block===25?" selected":"")+'>25 min (Pomodoro)</option><option value="50"'+(saved.block===50?" selected":"")+'>50 min</option><option value="90"'+(saved.block===90?" selected":"")+'>90 min</option></select></div>'+
+'<div class="field"><label>'+esc(t(L("Data da prova (opcional)","Exam date (optional)","Fecha del examen (opcional)")))+'</label><input type="date" id="plExam"></div></div>'+
+'<div class="btn-row"><button class="btn primary" id="plGen">'+esc(t(L("Gerar plano semanal","Generate weekly plan","Generar plan semanal")))+'</button>'+
+'<button class="btn" id="plCopy">'+esc(t(L("Copiar plano","Copy plan","Copiar plan")))+'</button>'+
+'<button class="btn" id="plDownload">'+esc(t(L("Baixar (.txt)","Download (.txt)","Descargar (.txt)")))+'</button></div></div>'+
+'<div id="plResult"></div>';
+var lastPlanText="";
+function saveState(){store("plano",{subjects:subjects,days:Object.keys(daysSel).filter(function(d){return daysSel[d];}).map(Number),hours:parseNum($("#plHours").value)||2,block:+$("#plBlock").value});}
+function drawSubjects(){
+$("#plSubjects").innerHTML=subjects.map(function(s,i){
+return '<div class="opts" style="margin-bottom:10px"><div class="field" style="flex:2 1 180px"><label>'+esc(t(L("Matéria","Subject","Materia")))+' '+(i+1)+'</label><input type="text" data-sub="'+i+'" value="'+esc(s.name)+'"></div>'+
+'<div class="field"><label>'+esc(t(L("Dificuldade","Difficulty","Dificultad")))+'</label><select data-diff="'+i+'">'+
+[[1,L("Fácil","Easy","Fácil")],[2,L("Média","Medium","Media")],[3,L("Difícil","Hard","Difícil")]].map(function(o){return '<option value="'+o[0]+'"'+(s.weight===o[0]?" selected":"")+'>'+esc(t(o[1]))+'</option>';}).join("")+'</select></div>'+
+'<div class="field" style="flex:0 1 auto"><button class="icon-btn" data-del="'+i+'" aria-label="×">×</button></div></div>';}).join("");
+$$("#plSubjects [data-sub]").forEach(function(inp){inp.addEventListener("input",function(){subjects[+inp.getAttribute("data-sub")].name=inp.value;saveState();});});
+$$("#plSubjects [data-diff]").forEach(function(sel){sel.addEventListener("change",function(){subjects[+sel.getAttribute("data-diff")].weight=+sel.value;saveState();});});
+$$("#plSubjects [data-del]").forEach(function(b){b.addEventListener("click",function(){subjects.splice(+b.getAttribute("data-del"),1);saveState();drawSubjects();});});
+}
+$("#plAddSubject").addEventListener("click",function(){subjects.push({name:"",weight:2});saveState();drawSubjects();});
+$$("#plDays .chip").forEach(function(c){c.addEventListener("click",function(){var d=c.getAttribute("data-d");daysSel[d]=!daysSel[d];c.setAttribute("aria-pressed",daysSel[d]?"true":"false");saveState();});});
+$("#plHours").addEventListener("change",saveState);$("#plBlock").addEventListener("change",saveState);
+$("#plGen").addEventListener("click",function(){
+var subs=subjects.filter(function(s){return s.name.trim();});
+var days=Object.keys(daysSel).filter(function(d){return daysSel[d];}).map(Number).sort();
+var hours=parseNum($("#plHours").value),block=+$("#plBlock").value;
+if(!subs.length||!days.length||!(hours>0)){toast(t(L("Adicione matérias, dias e horas por dia","Add subjects, days and hours per day","Agrega materias, días y horas por día")));return;}
+saveState();
+var plan=planStudy(subs,days.map(function(d){return t(DAYNAMES[d]);}),hours,block);
+var totalBlocks=plan.reduce(function(s,d){return s+d.blocks.length;},0);
+var perSubject={};plan.forEach(function(d){d.blocks.forEach(function(b){perSubject[b]=(perSubject[b]||0)+1;});});
+var examNote="";
+var examVal=$("#plExam").value;
+if(examVal){var exam=new Date(examVal+"T12:00:00"),now=new Date();var diffDays=Math.ceil((exam-now)/86400000);
+if(diffDays>0){var weeks=Math.max(1,Math.round(diffDays/7));
+examNote='<p class="result-note">'+esc(t(L("Faltam","There are","Faltan")))+' <b>'+diffDays+'</b> '+esc(t(L("dias para a prova (cerca de","days until the exam (about","días para el examen (unas")))+' '+weeks+' '+esc(t(L("semanas): são umas","weeks): roughly","semanas): son unas")))+' <b>'+fmt(totalBlocks*block*weeks/60,0)+'h</b> '+esc(t(L("de estudo até lá seguindo o plano.","of study until then following the plan.","de estudio hasta entonces siguiendo el plan.")))+'</p>';}}
+$("#plResult").innerHTML='<div class="panel"><h3>'+esc(t(L("Seu plano semanal","Your weekly plan","Tu plan semanal")))+' · '+totalBlocks+' '+esc(t(L("blocos de","blocks of","bloques de")))+' '+block+' min ('+fmt(totalBlocks*block/60,1)+'h/'+esc(t(L("semana","week","semana")))+')</h3>'+
+plan.map(function(d){return '<div class="plan-day"><h4>'+esc(d.day)+'</h4>'+(d.blocks.length?d.blocks.map(function(b){return '<span class="plan-block">'+esc(b)+' · '+block+' min</span>';}).join(""):'<span class="empty-note">'+esc(t(L("descanso","rest","descanso")))+'</span>')+'</div>';}).join("")+
+'<table class="plain"><tr><th>'+esc(t(L("Matéria","Subject","Materia")))+'</th><th>'+esc(t(L("Blocos/semana","Blocks/week","Bloques/semana")))+'</th><th>'+esc(t(L("Horas/semana","Hours/week","Horas/semana")))+'</th></tr>'+
+Object.keys(perSubject).map(function(name){return "<tr><td>"+esc(name)+"</td><td>"+perSubject[name]+"</td><td>"+fmt(perSubject[name]*block/60,1)+"h</td></tr>";}).join("")+"</table>"+
+examNote+
+'<p class="source-note">'+esc(t(L("Matérias difíceis ganham mais blocos. Faça uma pausa de 5–10 min entre blocos e revise com flashcards no fim do dia.","Harder subjects get more blocks. Take a 5–10 min break between blocks and review with flashcards at the end of the day.","Las materias difíciles ganan más bloques. Haz una pausa de 5–10 min entre bloques y repasa con flashcards al final del día.")))+'</p></div>';
+lastPlanText=t(L("Plano de estudos semanal — BambuEstudo","Weekly study plan — BambuEstudo","Plan de estudio semanal — BambuEstudo"))+"\n\n"+
+plan.map(function(d){return d.day+": "+(d.blocks.length?d.blocks.map(function(b){return b+" ("+block+" min)";}).join(", "):t(L("descanso","rest","descanso")));}).join("\n");
+});
+$("#plCopy").addEventListener("click",function(){if(!lastPlanText){toast(t(L("Gere o plano primeiro","Generate the plan first","Genera el plan primero")));return;}copyText(lastPlanText);});
+$("#plDownload").addEventListener("click",function(){if(!lastPlanText){toast(t(L("Gere o plano primeiro","Generate the plan first","Genera el plan primero")));return;}download("bambuestudo-plano.txt",lastPlanText);});
+drawSubjects();
+};
+
+/* ---------- 8. Média escolar ---------- */
+RENDER.media=function(el){
+var saved=store("media")||{grades:[{v:"",w:1},{v:"",w:1},{v:"",w:1},{v:"",w:1}],pass:6,remaining:1,remainingWeight:1,scale:10};
+var grades=saved.grades;
+el.innerHTML='<div class="panel"><h3>'+esc(t(L("Suas notas","Your grades","Tus notas")))+'</h3><div id="mdGrades"></div>'+
+'<div class="btn-row"><button class="btn" id="mdAdd">+ '+esc(t(L("Adicionar nota","Add grade","Agregar nota")))+'</button></div>'+
+'<div class="opts" style="margin-top:14px">'+
+'<div class="field"><label>'+esc(t(L("Escala","Scale","Escala")))+'</label><select id="mdScale"><option value="10"'+(saved.scale===10?" selected":"")+'>0–10</option><option value="100"'+(saved.scale===100?" selected":"")+'>0–100</option></select></div>'+
+'<div class="field"><label>'+esc(t(L("Média para passar","Passing average","Promedio para aprobar")))+'</label><input type="number" id="mdPass" inputmode="decimal" step="0.1" value="'+saved.pass+'"></div>'+
+'<div class="field"><label>'+esc(t(L("Avaliações que faltam","Assessments remaining","Evaluaciones que faltan")))+'</label><input type="number" id="mdRem" min="0" max="20" inputmode="numeric" value="'+saved.remaining+'"></div>'+
+'<div class="field"><label>'+esc(t(L("Peso de cada uma que falta","Weight of each remaining","Peso de cada una que falta")))+'</label><input type="number" id="mdRemW" min="0.1" step="0.5" inputmode="decimal" value="'+saved.remainingWeight+'"></div></div>'+
+'<div id="mdResult" style="margin-top:16px"></div></div>';
+function saveState(){store("media",{grades:grades,pass:parseNum($("#mdPass").value),remaining:parseNum($("#mdRem").value),remainingWeight:parseNum($("#mdRemW").value),scale:+$("#mdScale").value});}
+function drawGrades(){
+$("#mdGrades").innerHTML=grades.map(function(g,i){
+return '<div class="opts" style="margin-bottom:10px"><div class="field" style="flex:2 1 160px"><label>'+esc(t(L("Nota","Grade","Nota")))+' '+(i+1)+'</label><input type="number" data-grade="'+i+'" inputmode="decimal" step="0.1" placeholder="—" value="'+esc(g.v)+'"></div>'+
+'<div class="field"><label>'+esc(t(L("Peso","Weight","Peso")))+'</label><input type="number" data-weight="'+i+'" inputmode="decimal" step="0.5" min="0.1" value="'+g.w+'"></div>'+
+'<div class="field" style="flex:0 1 auto"><button class="icon-btn" data-del="'+i+'" aria-label="×">×</button></div></div>';}).join("");
+$$("#mdGrades [data-grade]").forEach(function(inp){inp.addEventListener("input",function(){grades[+inp.getAttribute("data-grade")].v=inp.value;saveState();calc();});});
+$$("#mdGrades [data-weight]").forEach(function(inp){inp.addEventListener("input",function(){grades[+inp.getAttribute("data-weight")].w=parseNum(inp.value)||1;saveState();calc();});});
+$$("#mdGrades [data-del]").forEach(function(b){b.addEventListener("click",function(){grades.splice(+b.getAttribute("data-del"),1);saveState();drawGrades();calc();});});
+}
+function calc(){
+var scale=+$("#mdScale").value,pass=parseNum($("#mdPass").value);
+var rem=Math.max(0,Math.round(parseNum($("#mdRem").value)||0)),remW=parseNum($("#mdRemW").value)||1;
+var items=grades.map(function(g){return {v:parseNum(g.v),w:g.w};}).filter(function(i){return isFinite(i.v);});
+var box=$("#mdResult");
+if(!items.length){box.innerHTML='<p class="empty-note">'+esc(t(L("Preencha ao menos uma nota.","Enter at least one grade.","Completa al menos una nota.")))+'</p>';return;}
+var avg=weightedAvg(items);
+var html='<div class="stats"><div class="stat"><b>'+fmt(avg,2)+'</b><span>'+esc(t(L("sua média atual","your current average","tu promedio actual")))+' ('+items.length+' '+esc(t(L("notas","grades","notas")))+')</span></div>';
+if(isFinite(pass))html+='<div class="stat"><b>'+(avg>=pass?"✓":"✗")+'</b><span>'+esc(avg>=pass?t(L("acima da média para passar","above the passing average","sobre el promedio para aprobar")):t(L("abaixo da média para passar","below the passing average","bajo el promedio para aprobar")))+' ('+fmt(pass,1)+')</span></div>';
+html+='</div><div class="progress"><div style="width:'+Math.min(100,Math.max(0,avg/scale*100))+'%"></div></div>';
+if(isFinite(pass)&&rem>0){
+var need=neededScore(items,pass,rem*remW);
+if(need<=0)html+='<p class="result-note">🎉 '+esc(t(L("Você já garantiu a média para passar, mesmo tirando zero no que falta.","You have already secured the passing average, even with zeros on what remains.","Ya aseguraste el promedio para aprobar, incluso con cero en lo que falta.")))+'</p>';
+else if(need>scale)html+='<p class="result-note">'+esc(t(L("Para passar, precisaria de média","To pass, you would need an average of","Para aprobar, necesitarías un promedio de")))+' <b>'+fmt(need,2)+'</b> '+esc(t(L("no que falta — acima do máximo da escala. Vale conversar com o professor sobre recuperação ou trabalho extra.","on what remains — above the scale maximum. Talk to your teacher about recovery or extra work.","en lo que falta — sobre el máximo de la escala. Habla con el profesor sobre recuperación o trabajo extra.")))+'</p>';
+else html+='<p class="result-note">'+esc(t(L("Quanto falta para passar: média de","What you need to pass: an average of","Cuánto falta para aprobar: un promedio de")))+' <b>'+fmt(need,2)+'</b> '+esc(t(L("nas","in the","en las")))+' '+rem+' '+esc(t(L("avaliações que faltam","remaining assessments","evaluaciones que faltan")))+'.</p>';
+}else if(isFinite(pass)&&rem===0){
+html+='<p class="result-note">'+esc(avg>=pass?t(L("Média final acima do necessário: aprovado(a)! 🎉","Final average above the requirement: you passed! 🎉","Promedio final sobre lo necesario: ¡aprobado(a)! 🎉")):t(L("Média final abaixo do necessário.","Final average below the requirement.","Promedio final bajo lo necesario.")))+'</p>';
+}
+box.innerHTML=html;
+}
+$("#mdAdd").addEventListener("click",function(){grades.push({v:"",w:1});saveState();drawGrades();calc();});
+["mdPass","mdRem","mdRemW"].forEach(function(id){$("#"+id).addEventListener("input",function(){saveState();calc();});});
+$("#mdScale").addEventListener("change",function(){saveState();calc();});
+drawGrades();calc();
+};
+
+applyLang();
+</script>
+</body>
+</html>
