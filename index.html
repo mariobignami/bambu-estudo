@@ -218,10 +218,16 @@ footer .foot-disc{max-width:680px;margin:0 auto 8px;font-size:.85rem}
 </section>
 </main>
 
-<div class="ad-slot" id="adSlot"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5726177251340565" data-ad-slot="3191846831" data-ad-format="auto" data-full-width-responsive="true"></ins>
-<script>(adsbygoogle=window.adsbygoogle||[]).push({});</script></div>
+
 
 <!-- bambu:seo-tool -->
+
+<section class="bambu-conteudo-editorial" style="max-width:880px;margin:40px auto;padding:0 20px;line-height:1.65">
+<h2>Apoio rápido para estudar e fazer trabalho</h2>
+<p>Nesta frente ficam as ferramentas de estudo: calculadoras de média e nota, organizadores e utilitários para trabalho escolar e universitário.</p>
+<p>Serve para o aluno que quer saber quanto precisa tirar na prova final, para quem monta trabalho e precisa formatar e contar páginas e palavras, e para quem organiza a rotina de estudos sem aplicativo pago.</p>
+<p>Limites: cada escola e faculdade tem sua regra de média, peso e arredondamento; confira a regra da sua instituição antes de confiar no resultado. Ferramenta de estudo ajuda a organizar e calcular, mas não faz o trabalho por você.</p>
+</section>
 <footer>
 <div class="fam-title">🎋 <span id="footerFam">Família Bambu</span></div>
 <nav id="familyNav" aria-label="Família Bambu">
@@ -258,7 +264,7 @@ var LANG="pt";
 try{var q=new URLSearchParams(location.search).get("lang");var savedLang=localStorage.getItem("bambuestudo-lang");
 if(q&&["pt","en","es"].indexOf(q)>=0)LANG=q;
 else if(savedLang&&["pt","en","es"].indexOf(savedLang)>=0)LANG=savedLang;
-else{var nl=(navigator.language||"en").toLowerCase();LANG=nl.indexOf("pt")===0?"pt":(nl.indexOf("es")===0?"es":"en");}}catch(e){}
+else{var nl='pt';LANG=nl.indexOf("pt")===0?"pt":(nl.indexOf("es")===0?"es":"en");}}catch(e){}
 function t(o){return o[LANG]||o.en;}
 function locale(){return LANG==="pt"?"pt-BR":(LANG==="es"?"es-ES":"en-US");}
 function fmt(n,dec){if(n==null||!isFinite(n))return "—";return n.toLocaleString(locale(),{minimumFractionDigits:dec||0,maximumFractionDigits:dec||0});}
